@@ -8,7 +8,7 @@ const ExperiencePage = () => {
   return (
     <>
       <PageHeader
-        title="Professional Experience & Selected Achievements"
+        title="Pengalaman dan penghargaan"
         lead="Peran nyata dalam memfasilitasi riset siswa (KIR/OPSI), pengajaran fisika terintegrasi STEM di sekolah menengah, dan kepemimpinan komunikasi ilmiah mahasiswa."
       />
 
@@ -17,7 +17,7 @@ const ExperiencePage = () => {
           <div className="container-max">
             <div className="mb-10">
               <h2 className="h-display text-3xl sm:text-4xl text-foreground mt-2">
-                Professional & Academic Roles
+                Peran profesional dan akademik
               </h2>
             </div>
 
@@ -52,7 +52,7 @@ const ExperiencePage = () => {
 
                     <div>
                       <div className="text-xs font-bold text-foreground uppercase tracking-wider mb-2.5">
-                        Key Responsibilities & Deliverables:
+                        Tanggung jawab dan hasil
                       </div>
                       <ul className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                         {exp.highlights.map((item, i) => (
@@ -77,11 +77,11 @@ const ExperiencePage = () => {
               })}
             </div>
 
-            {/* Section 6: Selected Achievements */}
+            {/* Section 6: Penghargaan */}
             <div>
               <div className="mb-8">
                 <h2 className="h-display text-3xl sm:text-4xl text-foreground mt-2">
-                  Selected Achievements
+                  Penghargaan
                 </h2>
                 <p className="text-xs text-muted-foreground mt-1">
                   Pengakuan dan pendanaan kompetisi ilmiah tingkat internasional, nasional, maupun universitas.

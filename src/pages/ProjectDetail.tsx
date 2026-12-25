@@ -26,7 +26,7 @@ const ProjectDetail = () => {
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors mb-6 group"
               >
                 <ArrowLeft size={13} className="transition-transform group-hover:-translate-x-0.5" />
-                Back to All Projects
+                Kembali ke semua proyek
               </Link>
             </FadeIn>
 
@@ -50,7 +50,7 @@ const ProjectDetail = () => {
                 {project.subtitle}
               </p>
               <div className="text-xs text-muted-foreground">
-                <strong className="text-foreground">Domain:</strong> {project.domain}
+                <strong className="text-foreground">Bidang:</strong> {project.domain}
               </div>
             </FadeIn>
 
@@ -95,7 +95,7 @@ const ProjectDetail = () => {
                   <div>
                     <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
                       <span className="size-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-xs font-mono">01</span>
-                      Overview
+                      Gambaran
                     </h2>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {project.description}
@@ -108,7 +108,7 @@ const ProjectDetail = () => {
                   <div className="p-6 rounded-2xl border bg-card">
                     <h2 className="text-base font-bold text-foreground mb-2 flex items-center gap-2">
                       <Target size={16} className="text-destructive" />
-                      02 Problem Statement
+                      02 Masalah
                     </h2>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {project.problem}
@@ -121,7 +121,7 @@ const ProjectDetail = () => {
                   <div className="p-6 rounded-2xl border bg-card">
                     <h2 className="text-base font-bold text-foreground mb-2 flex items-center gap-2">
                       <Layers size={16} className="text-primary" />
-                      03 System Design &amp; Approach
+                      03 Rancangan dan pendekatan
                     </h2>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {project.approach}
@@ -135,7 +135,7 @@ const ProjectDetail = () => {
                     <div>
                       <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
                         <span className="size-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-xs font-mono">04</span>
-                        Evidence & Key Metrics
+                        Bukti dan metrik
                       </h2>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {project.metrics.map((metric, i) => (
@@ -153,7 +153,7 @@ const ProjectDetail = () => {
                 {"note" in project && project.note && (
                   <FadeIn delay={0.25}>
                     <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
-                      <strong>Methodological Note:</strong> {project.note}
+                      <strong>Catatan:</strong> {project.note}
                     </div>
                   </FadeIn>
                 )}
@@ -164,7 +164,7 @@ const ProjectDetail = () => {
                 <FadeIn direction="left">
                   <div className="p-6 rounded-2xl border bg-card shadow-sm flex flex-col gap-4">
                     <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-widest pb-3 border-b border-border">
-                      Project Metadata
+                      Ringkasan proyek
                     </h3>
 
                     <div>
@@ -173,17 +173,17 @@ const ProjectDetail = () => {
                     </div>
 
                     <div>
-                      <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">Year</div>
+                      <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">Tahun</div>
                       <div className="text-xs font-bold text-foreground">{project.year}</div>
                     </div>
 
                     <div>
-                      <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">Domain</div>
+                      <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">Bidang</div>
                       <div className="text-xs font-semibold text-foreground leading-tight">{project.domain}</div>
                     </div>
 
                     <div>
-                      <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-2">Tech Stack</div>
+                      <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-2">Teknologi</div>
                       <div className="flex flex-wrap gap-1">
                         {project.techStack.map((tech) => (
                           <span key={tech} className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-muted text-foreground/70 border border-border/50">
@@ -202,7 +202,7 @@ const ProjectDetail = () => {
                           className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border bg-muted/50 hover:bg-muted text-xs font-bold text-foreground transition-colors"
                         >
                           <Github size={13} />
-                          GitHub Repository
+                          Repositori GitHub
                         </a>
                       </div>
                     )}
@@ -218,7 +218,7 @@ const ProjectDetail = () => {
                   to={`/projects/${prev.id}`}
                   className="inline-flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  <ArrowLeft size={13} /> Previous: {prev.title}
+                  <ArrowLeft size={13} /> Sebelumnya: {prev.title}
                 </Link>
               ) : <div />}
 
@@ -227,7 +227,7 @@ const ProjectDetail = () => {
                   to={`/projects/${next.id}`}
                   className="inline-flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  Next: {next.title} <ArrowRight size={13} />
+                  Berikutnya: {next.title} <ArrowRight size={13} />
                 </Link>
               ) : <div />}
             </div>

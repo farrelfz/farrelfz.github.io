@@ -13,7 +13,7 @@ export function Contact() {
   const [mailtoOpened, setMailtoOpened] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`From: ${form.name} (${form.email})\n\n${form.message}`)}`;
+  const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`Dari: ${form.name} (${form.email})\n\n${form.message}`)}`;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,12 +41,12 @@ export function Contact() {
           <div className="lg:col-span-2">
             <FadeIn delay={0.1}>
               <h2 className="h-display text-4xl sm:text-5xl text-foreground mt-2 mb-6 leading-tight">
-                Let's <span className="text-accent-text">Connect</span>
+                Mari <span className="text-accent-text">terhubung</span>
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-sm text-muted-foreground leading-relaxed mb-8">
-                Open to research collaboration, educational technology projects, and science/AI education initiatives.
+                Terbuka untuk kolaborasi riset, proyek teknologi pendidikan, dan kegiatan edukasi sains atau AI.
               </p>
             </FadeIn>
 
@@ -80,7 +80,7 @@ export function Contact() {
                     <MapPin size={15} className="text-muted-foreground" />
                   </div>
                   <div>
-                    <div className="text-xs text-muted-foreground">Location</div>
+                    <div className="text-xs text-muted-foreground">Lokasi</div>
                     <div className="text-sm font-semibold text-foreground">{profile.location}</div>
                   </div>
                 </div>
@@ -117,21 +117,21 @@ export function Contact() {
                   <div className="size-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-4">
                     <Mail size={28} className="text-accent-text" aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg font-bold text-foreground mb-2">Your email app should be opening</h3>
+                  <h3 className="text-lg font-bold text-foreground mb-2">Aplikasi emailmu sedang dibuka</h3>
                   <p className="text-sm text-muted-foreground max-w-sm mb-6">
-                    Nothing happened? Copy the message and send it to{" "}
+                    Tidak terjadi apa-apa? Salin pesannya lalu kirim ke{" "}
                     <a href={`mailto:${profile.email}`} className="font-semibold text-accent-text hover:underline">
                       {profile.email}
                     </a>{" "}
-                    from any client.
+                    dari aplikasi email mana pun.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <Button type="button" variant="outline" onClick={handleCopy}>
                       {copied ? <CheckCircle2 data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
-                      {copied ? "Copied" : "Copy message"}
+                      {copied ? "Tersalin" : "Salin pesan"}
                     </Button>
                     <Button type="button" variant="ghost" onClick={() => setMailtoOpened(false)}>
-                      Edit message
+                      Ubah pesan
                     </Button>
                   </div>
                 </m.div>
@@ -139,14 +139,14 @@ export function Contact() {
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="name" className="text-xs font-semibold">Name</Label>
+                      <Label htmlFor="name" className="text-xs font-semibold">Nama</Label>
                       <Input
                         id="name"
                         type="text"
                         required
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        placeholder="Your name"
+                        placeholder="Namamu"
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
@@ -157,30 +157,30 @@ export function Contact() {
                         required
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="your@email.com"
+                        placeholder="nama@email.com"
                       />
                     </div>
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="subject" className="text-xs font-semibold">Subject</Label>
+                    <Label htmlFor="subject" className="text-xs font-semibold">Subjek</Label>
                     <Input
                       id="subject"
                       type="text"
                       required
                       value={form.subject}
                       onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                      placeholder="Research collaboration, partnership, etc."
+                      placeholder="Kolaborasi riset, kerja sama, dan lainnya"
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="message" className="text-xs font-semibold">Message</Label>
+                    <Label htmlFor="message" className="text-xs font-semibold">Pesan</Label>
                     <Textarea
                       id="message"
                       required
                       rows={5}
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Tell me about your project, research, or idea..."
+                      placeholder="Ceritakan proyek, riset, atau idemu"
                       className="resize-none"
                     />
                   </div>
@@ -190,7 +190,7 @@ export function Contact() {
                     className="w-full rounded-xl font-bold hover:shadow-lg hover:-translate-y-0.5"
                   >
                     <Send />
-                    Send Message
+                    Kirim pesan
                   </Button>
                 </form>
               )}

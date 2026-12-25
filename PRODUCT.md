@@ -51,8 +51,8 @@ own research subject.
 
 ## Capabilities and Constraints
 
-- Content language is **Indonesian for narrative copy, English for role titles and
-  technical terms** — intentional, matching the Indonesian CV. Not a defect.
+- Content language is **Indonesian for all copy, including role titles, labels and page
+  titles**. English stays only for technical terms, product names and official titles.
 - No fabricated publications, DOIs, or venues. Pre-peer-review status is disclosed
   rather than implied away. Designed-but-unbuilt projects carry an explicit `note`.
 - Metrics are specific and checkable (e.g. 1,002 misconception variants across

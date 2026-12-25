@@ -17,7 +17,7 @@ export function Hero() {
         >
           <h1 className="h-display text-balance text-5xl text-foreground sm:text-6xl lg:text-[4.25rem]">{profile.name}</h1>
           <p className="text-lg font-semibold leading-snug text-foreground">
-            Physics Education Researcher dan EdTech Developer di {profile.institution}
+            Peneliti pendidikan fisika dan pengembang EdTech di {profile.institution}
           </p>
           <p className="max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg">{profile.tagline}</p>
           <div className="flex flex-wrap items-center gap-3 pt-2">

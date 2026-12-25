@@ -187,7 +187,7 @@ const CvPage = () => {
           </p>
         ))}
         <p className="break-inside-avoid text-xs">
-          <span className="font-semibold text-foreground">Core Expertise:</span>{" "}
+          <span className="font-semibold text-foreground">Keahlian inti:</span>{" "}
           <span className="text-muted-foreground">{coreExpertise.map((item) => item.title).join(", ")}</span>
         </p>
       </section>

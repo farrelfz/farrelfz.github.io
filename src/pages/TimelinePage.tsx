@@ -4,8 +4,8 @@ import { PageHeader } from "@/components/layout/PageHeader";
 const TimelinePage = () => (
   <>
     <PageHeader
-      title="The Timeline"
-      lead="A chronological story of research, building, publishing, and growth — from first simulations to founding a physics education ecosystem."
+      title="Linimasa"
+      lead="Perjalanan saya meneliti, mengajar, dan membangun, dari awal kuliah sampai sekarang."
     />
     <TimelineSection />
   </>

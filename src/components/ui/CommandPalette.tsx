@@ -92,7 +92,7 @@ export function CommandPalette({ open: controlledOpen, onOpenChange: controlledO
           <CommandItem onSelect={() => handleSelect(() => toggleTheme())}>
             <Sparkles className="mr-2 size-4 text-muted-foreground" />
             <span>Ganti Tema ({isDark ? "Aktifkan Mode Terang" : "Aktifkan Mode Gelap"})</span>
-            <span className="ml-auto text-xs text-muted-foreground font-mono">{isDark ? "Light" : "Dark"}</span>
+            <span className="ml-auto text-xs text-muted-foreground font-mono">{isDark ? "Terang" : "Gelap"}</span>
           </CommandItem>
 
           <CommandItem onSelect={() => handleSelect(() => { void copyEmail(); })}>
@@ -129,7 +129,7 @@ export function CommandPalette({ open: controlledOpen, onOpenChange: controlledO
         <CommandSeparator />
 
         {/* Flagship Projects */}
-        <CommandGroup heading="Proyek Unggulan (Flagship)">
+        <CommandGroup heading="Proyek Unggulan">
           {projects.map((project) => (
             <CommandItem
               key={project.id}
@@ -180,7 +180,7 @@ export function CommandPalette({ open: controlledOpen, onOpenChange: controlledO
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/research"))}>
             <BookOpen className="mr-2 size-4 text-muted-foreground" />
-            <span>Pilar Riset (Research Architecture)</span>
+            <span>Riset</span>
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/projects"))}>
             <Code2 className="mr-2 size-4 text-muted-foreground" />
@@ -192,11 +192,11 @@ export function CommandPalette({ open: controlledOpen, onOpenChange: controlledO
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/teaching"))}>
             <BookOpen className="mr-2 size-4 text-muted-foreground" />
-            <span>Teaching</span>
+            <span>Mengajar</span>
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/publications"))}>
             <FileText className="mr-2 size-4 text-muted-foreground" />
-            <span>Selected Works</span>
+            <span>Publikasi</span>
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/experience"))}>
             <GraduationCap className="mr-2 size-4 text-muted-foreground" />
@@ -204,7 +204,7 @@ export function CommandPalette({ open: controlledOpen, onOpenChange: controlledO
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/timeline"))}>
             <Clock className="mr-2 size-4 text-muted-foreground" />
-            <span>Milestones & Timeline</span>
+            <span>Linimasa</span>
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/cv"))}>
             <FileText className="mr-2 size-4 text-muted-foreground" />

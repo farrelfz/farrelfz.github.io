@@ -15,21 +15,20 @@ export function Teaching() {
           <div className="lg:col-span-2">
             <FadeIn delay={0.1}>
               <h2 className="h-display text-4xl sm:text-5xl text-foreground mt-2 mb-5 leading-tight">
-                How I{" "}
-                <span className="text-accent-text">Teach</span>
+                Cara saya{" "}
+                <span className="text-accent-text">mengajar</span>
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                My teaching practice is built on four evidence-based frameworks that collectively
-                create learning environments where students build deep, transferable understanding
-                — not surface-level recall.
+                Saya mengajar dengan empat kerangka berbasis bukti. Tujuannya satu: siswa memahami
+                fisika cukup dalam untuk memakainya di situasi baru, bukan sekadar mengingatnya.
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                These frameworks inform every project I develop: from how Conceptra structures
-                misconception remediation to how FisikaSeru scaffolds interactive simulations.
+                Kerangka yang sama membentuk proyek saya, dari cara Conceptra memetakan miskonsepsi
+                sampai cara FisikaSeru memandu siswa di dalam simulasi.
               </p>
             </FadeIn>
           </div>

@@ -15,18 +15,18 @@ const page = (path: string, title: string, description: string): RouteMeta => ({
 /** Satu sumber untuk judul, deskripsi, sitemap, dan HTML statis tiap rute. */
 export const routes: RouteMeta[] = [
   { path: "/", title: siteConfig.title, description: siteConfig.description },
-  page("/projects", "Projects", "Sistem riset, analitik wacana sains, arena evaluasi, dan platform belajar fisika yang dibangun Farrel Dava."),
+  page("/projects", "Proyek", "Sistem riset, analitik wacana sains, arena evaluasi, dan platform belajar fisika yang dibangun Farrel Dava."),
   ...projects.map((p) => page(`/projects/${p.id}`, p.title, p.summary)),
-  page("/laboratory", "Laboratory", "Simulator gerak proyektil dan bandul ganda yang berjalan langsung di browser."),
-  page("/research", "Research", "Miskonsepsi fisika, penambangan literatur, dan AI untuk riset pendidikan fisika."),
-  page("/publications", "Selected Works", "Artikel terbit dan karya komputasional yang dapat diverifikasi, lengkap dengan generator sitasi."),
-  page("/teaching", "Teaching", "Kerangka mengajar fisika: Predict-Observe-Explain, perubahan konseptual, dan inkuiri terbimbing."),
-  page("/experience", "Experience", "Pengalaman melatih riset siswa, mengajar fisika, dan memimpin komunikasi ilmiah."),
-  page("/timeline", "Timeline", "Perjalanan studi, riset, dan proyek sejak 2022."),
-  page("/writing", "Writing", "Tulisan tentang pendidikan fisika, AI untuk riset, dan komunikasi sains."),
+  page("/laboratory", "Laboratorium", "Simulator gerak proyektil dan bandul ganda yang berjalan langsung di browser."),
+  page("/research", "Riset", "Miskonsepsi fisika, penambangan literatur, dan AI untuk riset pendidikan fisika."),
+  page("/publications", "Publikasi dan Karya", "Artikel terbit dan karya komputasional yang dapat diverifikasi, lengkap dengan generator sitasi."),
+  page("/teaching", "Mengajar", "Kerangka mengajar fisika: Predict-Observe-Explain, perubahan konseptual, dan inkuiri terbimbing."),
+  page("/experience", "Pengalaman", "Pengalaman melatih riset siswa, mengajar fisika, dan memimpin komunikasi ilmiah."),
+  page("/timeline", "Linimasa", "Perjalanan studi, riset, dan proyek sejak 2022."),
+  page("/writing", "Tulisan", "Tulisan tentang pendidikan fisika, AI untuk riset, dan komunikasi sains."),
   ...writings.map((w) => page(`/writing/${w.slug}`, w.title, w.excerpt)),
   page("/cv", "Curriculum Vitae", "CV Muhamad Farrel Dava Fauzan, siap cetak atau disimpan sebagai PDF."),
-  page("/contact", "Contact", "Hubungi Farrel Dava untuk kolaborasi riset dan teknologi pendidikan."),
+  page("/contact", "Kontak", "Hubungi Farrel Dava untuk kolaborasi riset dan teknologi pendidikan."),
 ];
 
 const notFound = page("/404", "Halaman tidak ditemukan", siteConfig.description);

@@ -141,7 +141,7 @@ export function Navbar() {
                   variant="ghost"
                   size="icon"
                   className="size-11 lg:hidden rounded-lg bg-muted/80 hover:bg-muted"
-                  aria-label="Toggle menu"
+                  aria-label="Buka menu"
                 >
                   <Menu />
                 </Button>

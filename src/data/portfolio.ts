@@ -9,9 +9,9 @@ import type { CitationItem } from "@/lib/cite";
 export const siteConfig = {
   name: "Muhamad Farrel Dava Fauzan",
   shortName: "Farrel Dava",
-  title: "Muhamad Farrel Dava Fauzan | Physics Education Researcher, EdTech Developer & AI for Education",
+  title: "Muhamad Farrel Dava Fauzan | Peneliti Pendidikan Fisika dan Pengembang EdTech",
   description:
-    "Portfolio of Muhamad Farrel Dava Fauzan — Physics Education Researcher, Educational Technology Developer, and AI for Education practitioner exploring AI, NLP, learning analytics, and computational research.",
+      "Portofolio Muhamad Farrel Dava Fauzan: riset miskonsepsi fisika, laboratorium interaktif, analitik wacana sains, dan AI untuk pendidikan.",
   url: "https://farrelfz.github.io",
   keywords: [
     "Muhamad Farrel Dava Fauzan",
@@ -31,41 +31,42 @@ export const siteConfig = {
 export const profile = {
   name: "Muhamad Farrel Dava Fauzan",
   shortName: "Farrel Dava",
-  role: "Physics Education Researcher · Educational Technology Developer · AI for Education",
+  role: "Peneliti Pendidikan Fisika · Pengembang Teknologi Pendidikan · AI untuk Pendidikan",
   tagline:
     "Saya meneliti mengapa siswa salah paham tentang fisika, lalu membangun perangkat lunak yang membantu mereka mengujinya sendiri.",
   secondaryTagline:
-    "Exploring how AI and computational methods can strengthen Physics Education Research and educational technology.",
+      "Menjajaki cara AI dan metode komputasional memperkuat riset pendidikan fisika dan teknologi pendidikan.",
   location: "Jakarta Barat, Indonesia",
   institution: "Universitas Negeri Jakarta",
-  department: "Bachelor of Education — Pendidikan Fisika",
+  department: "S1 Pendidikan Fisika",
   educationPeriod: "2022 – Sekarang",
   email: "mfarreldava23@gmail.com",
   phone: "081290167472",
   whatsappUrl: "https://wa.me/6281290167472",
   avatar: "/avatar.jpg",
-  bio: `Mahasiswa Pendidikan Fisika di Universitas Negeri Jakarta yang membangun fondasi riset dan educational technology berbasis bukti nyata, bukan sekadar minat. Mengembangkan sistem AI-assisted untuk riset pendidikan fisika, platform pembelajaran fisika interaktif, serta knowledge graph miskonsepsi fisika berbasis NLP.
+  bio: `Saya mahasiswa Pendidikan Fisika di Universitas Negeri Jakarta. Saya membangun asisten riset berbasis AI, platform belajar fisika interaktif, dan knowledge graph miskonsepsi fisika dengan NLP.
 
-Berpengalaman menyusun materi pelatihan riset siswa (KIR/OPSI), praktik mengajar fisika di jenjang SMA, serta memimpin divisi komunikasi ilmiah pada organisasi riset mahasiswa.
+Saya juga menyusun materi pelatihan riset siswa (KIR/OPSI), praktik mengajar fisika di SMA, dan pernah memimpin divisi komunikasi ilmiah di organisasi riset mahasiswa.
 
-Menggabungkan fondasi Physics Education dengan computational methods, data analysis, dan pengembangan aplikasi untuk membangun solusi pendidikan yang terukur — dengan spesialisasi yang sedang berkembang pada AI for Physics Education Research.`,
+Benang merahnya sama: menggabungkan pendidikan fisika, analisis data, dan pengembangan aplikasi menjadi alat belajar yang hasilnya bisa diukur.`,
   conceptualFramework: [
     {
-      domain: "Physics Education",
-      role: "Provides the Domain",
-      description: "Grounded in conceptual change theory, misconception identification, and inquiry-based pedagogy.",
+      domain: "Pendidikan Fisika",
+      role: "Menentukan masalahnya",
+      description:
+      "Berpijak pada teori perubahan konseptual, identifikasi miskonsepsi, dan pembelajaran berbasis inkuiri.",
       icon: "atom",
     },
     {
-      domain: "Educational Technology",
-      role: "Provides the Environment",
-      description: "Designing active, reflective learning spaces with responsive interactive simulations and structured scaffolds.",
+      domain: "Teknologi Pendidikan",
+      role: "Menyediakan ruang belajarnya",
+      description: "Merancang ruang belajar yang aktif dan reflektif lewat simulasi interaktif dan bantuan bertahap.",
       icon: "laptop",
     },
     {
-      domain: "AI & Computational Methods",
-      role: "Provides Analytical Tools",
-      description: "Harnessing NLP, knowledge graphs, and agentic RAG for systematic literature mining and evidence synthesis.",
+      domain: "AI dan Metode Komputasional",
+      role: "Menyediakan alat analisisnya",
+      description: "Memakai NLP, knowledge graph, dan agentic RAG untuk menambang literatur dan menyintesis bukti.",
       icon: "brain",
     },
   ],
@@ -79,63 +80,65 @@ Menggabungkan fondasi Physics Education dengan computational methods, data analy
     {
       id: "ph-1",
       icon: "atom",
-      statement: "Misconceptions are cognitive stepping stones, not deficiencies.",
+      statement: "Miskonsepsi adalah pijakan berpikir, bukan kekurangan.",
       elaboration:
-        "Students arrive with deeply held intuitive models. Effective physics instruction does not merely replace wrong ideas with formulas, but guides students to test, break, and rebuild their conceptual frameworks through inquiry.",
+      "Siswa datang dengan model intuitif yang sudah mengakar. Mengajar fisika bukan mengganti gagasan keliru dengan rumus, melainkan membimbing siswa menguji, meruntuhkan, lalu membangun ulang pemahamannya lewat inkuiri.",
     },
     {
       id: "ph-2",
       icon: "brain",
-      statement: "AI in education must preserve epistemic integrity and provenance.",
+      statement: "AI dalam pendidikan harus menjaga kejujuran dan asal-usul pengetahuan.",
       elaboration:
-        "Generative tools should augment human reasoning, not obscure evidence chains. In research and learning, AI systems must be verifiable, transparent, and grounded in domain knowledge.",
+      "Alat generatif seharusnya memperkuat penalaran manusia, bukan mengaburkan rantai buktinya. Dalam riset dan belajar, sistem AI harus bisa diperiksa, transparan, dan berpijak pada ilmunya.",
     },
     {
       id: "ph-3",
       icon: "laptop",
-      statement: "Simulations must foster active inquiry, not passive observation.",
+      statement: "Simulasi harus memancing penyelidikan, bukan sekadar tontonan.",
       elaboration:
-        "A virtual lab is only as powerful as the thinking it demands. By allowing parameter manipulation, visual feedback, and hypothesis testing, software transforms abstract physics into tangible phenomena.",
+      "Lab virtual hanya sekuat pemikiran yang dituntutnya. Dengan mengubah parameter, melihat akibatnya, dan menguji hipotesis, siswa bisa merasakan fisika yang semula abstrak.",
     },
     {
       id: "ph-4",
       icon: "globe",
-      statement: "Open tools and reproducible science bridge educational disparities.",
+      statement: "Alat terbuka dan sains yang bisa diulang mempersempit kesenjangan.",
       elaboration:
-        "Lightweight, accessible, open-source educational software democratizes high-quality experimental physics for schools and learners regardless of laboratory infrastructure.",
+      "Perangkat lunak pendidikan yang ringan dan terbuka membawa eksperimen fisika yang baik ke sekolah mana pun, dengan atau tanpa laboratorium.",
     },
   ],
 };
 
 export const coreExpertise = [
   {
-    title: "Physics Education & Learning",
-    description: "Pedagogy, conceptual change theory, student misconception diagnostics, and inquiry-based instructional frameworks.",
+    title: "Pendidikan dan Pembelajaran Fisika",
+    description: "Pedagogi, teori perubahan konseptual, diagnosis miskonsepsi, dan pembelajaran berbasis inkuiri.",
     icon: "atom",
   },
   {
-    title: "Research & Scientific Writing",
-    description: "Systematic literature reviews, qualitative & quantitative methodology, empirical evidence synthesis, and academic writing.",
+    title: "Riset dan Penulisan Ilmiah",
+    description:
+      "Tinjauan literatur sistematis, metode kualitatif dan kuantitatif, sintesis bukti, dan penulisan akademik.",
     icon: "microscope",
   },
   {
-    title: "Educational Technology Development",
-    description: "Web-native learning applications, Canvas 2D/WebGL simulation design, and interactive student engagement workflows.",
+    title: "Pengembangan Teknologi Pendidikan",
+    description: "Aplikasi belajar berbasis web, simulasi Canvas 2D/WebGL, dan alur belajar interaktif.",
     icon: "cog",
   },
   {
-    title: "AI & Machine Learning (Applied)",
-    description: "Applied NLP pipelines, transformer classification (IndoBERT), agentic RAG, and semantic embeddings.",
+    title: "AI dan Machine Learning Terapan",
+    description: "Pipeline NLP, klasifikasi transformer (IndoBERT), agentic RAG, dan embedding semantik.",
     icon: "brain",
   },
   {
-    title: "Data Science & Computational Methods",
-    description: "Corpus analysis, discourse metrics, exploratory data analysis, DuckDB analytics, and statistical modeling with Python.",
+    title: "Sains Data dan Metode Komputasional",
+    description:
+      "Analisis korpus, metrik wacana, eksplorasi data, analitik DuckDB, dan pemodelan statistik dengan Python.",
     icon: "chart",
   },
   {
-    title: "Research Training Design",
-    description: "Curriculum and multi-session slide decks for youth science programs (KIR/LDP) aligned with national OPSI standards.",
+    title: "Perancangan Pelatihan Riset",
+    description: "Kurikulum dan slide multisesi untuk program ilmiah remaja (KIR/LDP) yang selaras standar OPSI.",
     icon: "graduation",
   },
 ];
@@ -143,59 +146,97 @@ export const coreExpertise = [
 export const researchInterests = [
   {
     id: "ri-1",
-    category: "PHYSICS EDUCATION RESEARCH",
-    title: "Conceptual Change & Misconception Mapping",
+    category: "RISET PENDIDIKAN FISIKA",
+    title: "Perubahan Konseptual dan Pemetaan Miskonsepsi",
     description:
-      "Investigating how students construct and reconstruct mental models of physical phenomena, identifying persistent misconception variants, and designing targeted cognitive interventions.",
+      "Meneliti cara siswa membangun dan merombak model mental tentang gejala fisika, mengenali miskonsepsi yang bertahan, lalu merancang intervensi yang tepat sasaran.",
     icon: "atom",
     color: "from-blue-500/10 to-blue-500/5",
     borderColor: "border-blue-500/20",
-    topics: ["Conceptual Change", "Physics Misconceptions", "Learning Analytics", "Constructivism"],
+    topics: [
+      "Perubahan Konseptual",
+      "Miskonsepsi Fisika",
+      "Analitik Pembelajaran",
+      "Konstruktivisme",
+    ],
   },
   {
     id: "ri-2",
-    category: "AI FOR EDUCATION",
-    title: "LLM-Assisted Research & Semantic Scaffolding",
+    category: "AI UNTUK PENDIDIKAN",
+    title: "Riset Berbantuan LLM dan Scaffolding Semantik",
     description:
-      "Developing conversational and epistemic AI systems that scaffold research workflows, extract academic claims from literature, and guide student scientific inquiry without replacing human thinking.",
+      "Mengembangkan sistem AI yang membantu alur riset, menggali klaim dari literatur, dan memandu penyelidikan siswa tanpa menggantikan proses berpikirnya.",
     icon: "brain",
     color: "from-indigo-500/10 to-indigo-500/5",
     borderColor: "border-indigo-500/20",
-    topics: ["LLM-Based Research Assistance", "Semantic Analysis", "Pedagogical Scaffolding", "Epistemic UI"],
+    topics: [
+      "Asisten Riset LLM",
+      "Analisis Semantik",
+      "Scaffolding Pedagogis",
+      "Antarmuka Epistemik",
+    ],
   },
   {
     id: "ri-3",
-    category: "COMPUTATIONAL RESEARCH",
-    title: "Literature Mining & Scientific Knowledge Graphs",
+    category: "RISET KOMPUTASIONAL",
+    title: "Penambangan Literatur dan Knowledge Graph Ilmiah",
     description:
-      "Applying natural language processing to large-scale scientific publications, building structured domain knowledge graphs, and automating evidence synthesis for physics education scholars.",
+      "Menerapkan pemrosesan bahasa alami pada publikasi ilmiah berskala besar, menyusun knowledge graph bidang, dan mengotomatiskan sintesis bukti pendidikan fisika.",
     icon: "orbit",
     color: "from-cyan-500/10 to-cyan-500/5",
     borderColor: "border-cyan-500/20",
-    topics: ["Literature Mining", "Knowledge Graphs", "Research Automation"],
+    topics: ["Penambangan Literatur", "Knowledge Graph", "Otomasi Riset"],
   },
 ];
 
 export const technicalSkills = {
   aiMl: {
-    title: "AI & Machine Learning",
-    skills: ["Python", "NLP", "LLM-based Systems", "Semantic Search", "Embeddings", "IndoBERT", "Agentic RAG"],
+    title: "AI dan Machine Learning",
+    skills: [
+      "Python",
+      "NLP",
+      "Sistem berbasis LLM",
+      "Pencarian Semantik",
+      "Embedding",
+      "IndoBERT",
+      "Agentic RAG",
+    ],
   },
   dataComputing: {
-    title: "Data & Scientific Computing",
-    skills: ["Data Analysis", "Statistical Analysis", "Jupyter", "Google Colab", "NumPy", "Pandas", "DuckDB"],
+    title: "Data dan Komputasi Ilmiah",
+    skills: [
+      "Analisis Data",
+      "Analisis Statistik",
+      "Jupyter",
+      "Google Colab",
+      "NumPy",
+      "Pandas",
+      "DuckDB",
+    ],
   },
   webBackend: {
-    title: "Web & Backend Development",
+    title: "Pengembangan Web dan Backend",
     skills: ["Next.js", "React", "FastAPI", "PostgreSQL", "SQLite", "Supabase", "TypeScript", "Tailwind CSS"],
   },
   edTech: {
-    title: "Educational Technology",
-    skills: ["Interactive Learning Simulation", "Canvas 2D", "WebGL", "Curriculum Design", "Assessment Design"],
+    title: "Teknologi Pendidikan",
+    skills: [
+      "Simulasi Interaktif",
+      "Canvas 2D",
+      "WebGL",
+      "Perancangan Kurikulum",
+      "Perancangan Asesmen",
+    ],
   },
   research: {
-    title: "Research & Academic",
-    skills: ["Research Methodology", "Literature Review", "Scientific Writing", "Evidence Synthesis", "KIR/OPSI Mentorship"],
+    title: "Riset dan Akademik",
+    skills: [
+      "Metodologi Riset",
+      "Tinjauan Literatur",
+      "Penulisan Ilmiah",
+      "Sintesis Bukti",
+      "Pembinaan KIR/OPSI",
+    ],
   },
 };
 
@@ -269,7 +310,7 @@ export const experiences = [
 export const achievements = [
   {
     id: "ach-6",
-    level: "Conference",
+    level: "Konferensi",
     title: "Best Presenter Bidang Bahasa — CASTLE ke‑5",
     organizer: "CASTLE, Universitas Negeri Jakarta",
     year: "2025",
@@ -277,7 +318,7 @@ export const achievements = [
   },
   {
     id: "ach-7",
-    level: "International",
+    level: "Internasional",
     title: "Medali Perak IICYMS — Bidang Pendidikan",
     organizer: "IICYMS",
     year: "2024",
@@ -285,7 +326,7 @@ export const achievements = [
   },
   {
     id: "ach-1",
-    level: "National",
+    level: "Nasional",
     title: "Juara 2 — Lomba Essay Ilmiah Nasional",
     organizer: "Politeknik Negeri Malang",
     year: "2024",
@@ -293,7 +334,7 @@ export const achievements = [
   },
   {
     id: "ach-2",
-    level: "National",
+    level: "Nasional",
     title: "Peserta Terpilih — Program WiraWiri UNJ",
     organizer: "WMK Kemendikbudristek",
     year: "2024",
@@ -301,7 +342,7 @@ export const achievements = [
   },
   {
     id: "ach-4",
-    level: "Campus",
+    level: "Kampus",
     title: "Pendanaan Program Mahasiswa Wirausaha (PMW) — FisikaSeru",
     organizer: "Universitas Negeri Jakarta",
     year: "2024",
@@ -309,7 +350,7 @@ export const achievements = [
   },
   {
     id: "ach-3",
-    level: "National",
+    level: "Nasional",
     title: "Juara 3 — LKTIN UNIMED Bidang Pendidikan",
     organizer: "Universitas Negeri Medan",
     year: "2023",
@@ -317,7 +358,7 @@ export const achievements = [
   },
   {
     id: "ach-5",
-    level: "Campus",
+    level: "Kampus",
     title: "Pendanaan Program Mahasiswa Wirausaha (PMW) — Pick Your Teacher",
     organizer: "Universitas Negeri Jakarta",
     year: "2023",
@@ -378,20 +419,20 @@ export const projects: Project[] = [
   {
     id: "conceptra",
     title: "Conceptra",
-    subtitle: "NLP Knowledge Graph for Physics Misconceptions",
-    domain: "Physics Education Research + NLP + Knowledge Graph + Literature Mining",
+    subtitle: "Knowledge Graph Miskonsepsi Fisika Berbasis NLP",
+    domain: "Riset Pendidikan Fisika + NLP + Knowledge Graph + Penambangan Literatur",
     summary:
-      "Conceptra is an NLP-driven knowledge graph for physics misconceptions — a systematic literature-mining system that maps how Indonesian students misunderstand physics, built with OpenAlex API integration, NLP extraction, and graph modeling.",
+      "Knowledge graph yang memetakan cara siswa Indonesia salah memahami fisika, disusun dari 17.755 artikel riset dengan OpenAlex, NLP, dan pemodelan graf.",
     description:
-      "Conceptra systematically maps physics misconceptions documented across decades of Indonesian physics education research. To ensure research-grade data integrity, the pipeline implements strict invariant checks against fabricated metadata and verifies articles against OpenAlex APIs. The platform equips researchers and educators with an interactive analytics dashboard, topic evolution trees, and misconception-to-concept graph representations.",
+      "Conceptra memetakan miskonsepsi fisika yang tercatat dalam puluhan tahun riset pendidikan fisika Indonesia. Agar datanya layak dipakai riset, pipeline menolak metadata yang tidak sah dan mencocokkan artikel dengan OpenAlex. Peneliti dan guru mendapat dasbor analitik, pohon perkembangan topik, dan graf yang menghubungkan miskonsepsi dengan konsepnya.",
     problem:
-      "Physics misconceptions in Indonesia have historically remained scattered across thousands of disconnected theses and journal papers without a centralized, queryable knowledge base, preventing evidence-based curriculum reform and targeted diagnostic intervention.",
+      "Temuan miskonsepsi fisika di Indonesia tersebar di ribuan skripsi dan artikel jurnal tanpa basis pengetahuan terpusat. Akibatnya, perbaikan kurikulum dan tes diagnostik sulit berpijak pada bukti.",
     approach:
-      "Engineered an automated literature collection and forensic validation pipeline utilizing OpenAlex API integration, NLP extraction, and graph modeling. Built with hard invariants preventing invalid DOIs and fabricated records.",
+      "Pipeline mengumpulkan literatur lewat OpenAlex API, memeriksa keabsahannya, mengekstrak isi dengan NLP, lalu memodelkannya sebagai graf. Aturan ketat menahan DOI yang tidak valid dan data rekaan.",
     techStack: ["FastAPI", "SQLite", "Next.js", "Python", "OpenAlex API", "NLP"],
-    category: "RESEARCH & KNOWLEDGE GRAPH",
-    tags: ["Knowledge Graph", "Physics Education", "NLP", "Literature Mining"],
-    status: "Active Development",
+    category: "RISET & KNOWLEDGE GRAPH",
+    tags: ["Knowledge Graph", "Pendidikan Fisika", "NLP", "Penambangan Literatur"],
+    status: "Dikembangkan aktif",
     featured: true,
     year: 2026,
     metrics: [
@@ -406,20 +447,20 @@ export const projects: Project[] = [
   {
     id: "physion",
     title: "PHYSION / PERC Engine",
-    subtitle: "RAG Research Assistant for Physics Education",
-    domain: "AI + Physics Education Research + Scientific Literature Intelligence",
+    subtitle: "Asisten Riset RAG untuk Pendidikan Fisika",
+    domain: "AI + Riset Pendidikan Fisika + Literatur Ilmiah",
     summary:
       "Asisten riset berbasis RAG yang menjawab pertanyaan pendidikan fisika dari 23.957 artikel OpenAlex dan menunjuk DOI sumbernya.",
     description:
       "PHYSION mengambil artikel paling relevan dari korpus pendidikan fisika 2020–2025, lalu menyusun jawaban terstruktur: state of the art, celah riset, kebaruan, dan arah berikutnya. Jawaban menunjuk DOI artikel asalnya.",
     problem:
-      "Educational scholars spend excessive hours manually vetting paper methodologies, filtering low-rigor publications, and cross-referencing empirical claims across disparate repositories.",
+      "Peneliti pendidikan menghabiskan banyak waktu untuk memeriksa metode artikel satu per satu, menyaring publikasi yang lemah, dan mencocokkan klaim di berbagai repositori.",
     approach:
       "Artikel dikumpulkan lewat OpenAlex API, diubah menjadi embedding dengan Sentence Transformers, disimpan di ChromaDB, lalu disusun menjadi jawaban lewat alur RAG dalam antarmuka Streamlit.",
     techStack: ["Python", "LangChain", "ChromaDB", "Sentence Transformers", "RAG", "Streamlit"],
-    category: "AI FOR EDUCATION",
-    tags: ["RAG", "AI for Education", "Literature Intelligence"],
-    status: "Prototype",
+    category: "AI UNTUK PENDIDIKAN",
+    tags: ["RAG", "AI untuk Pendidikan", "Literatur Ilmiah"],
+    status: "Purwarupa",
     note: "Kode pipeline dan antarmukanya terbuka di GitHub. Belum ada demo publik.",
     featured: true,
     year: 2026,
@@ -434,20 +475,20 @@ export const projects: Project[] = [
   {
     id: "kok-bisa-analytics",
     title: "Kok Bisa? Physics Discourse Analytics",
-    subtitle: "Computational Science Communication & Physics Discourse Analytics",
-    domain: "NLP + Deep Learning + Science Communication + Physics Education",
+    subtitle: "Analitik Wacana Publik tentang Fisika di YouTube",
+    domain: "NLP + Deep Learning + Komunikasi Sains + Pendidikan Fisika",
     summary:
-      "A computational discourse-analytics platform examining how the Indonesian public engages with science education content — an NLP pipeline that classifies viewer comments into discourse acts to uncover patterns of scientific curiosity, misconceptions, and informal reasoning.",
+      "Platform analitik yang membaca cara publik Indonesia menanggapi konten sains. Pipeline NLP mengelompokkan komentar penonton untuk menemukan pola rasa ingin tahu, miskonsepsi, dan penalaran sehari-hari.",
     description:
-      "This computational study explores how the Indonesian public engages with science education videos outside formal classrooms. An NLP pipeline classifies viewer comments into communicative discourse acts to surface patterns of scientific curiosity, misconceptions, and informal reasoning about physics.",
+      "Studi komputasional ini menelusuri cara publik Indonesia berinteraksi dengan video sains di luar kelas. Pipeline NLP mengelompokkan komentar ke dalam tindak wacana, sehingga pola rasa ingin tahu, miskonsepsi, dan penalaran informal tentang fisika bisa terlihat.",
     problem:
-      "Understanding public science literacy and identifying informal physics misconceptions at scale is practically impossible with manual qualitative coding when handling large volumes of conversational comments.",
+      "Literasi sains publik dan miskonsepsi fisika hampir mustahil dipetakan dengan pengodean manual ketika jumlah komentarnya ratusan ribu.",
     approach:
-      "Built a YouTube comment harvesting and NLP discourse-classification pipeline with DuckDB for high-speed querying, an IndoBERT-based classifier across discourse categories, and a FastAPI backend with a React / Recharts analytics dashboard.",
+      "Pipeline mengumpulkan komentar YouTube, menyimpannya di DuckDB agar cepat ditelusuri, lalu mengklasifikasikannya dengan IndoBERT. Hasilnya disajikan lewat backend FastAPI dan dasbor React dengan Recharts.",
     techStack: ["Python", "IndoBERT", "FastAPI", "DuckDB", "React 19", "Vite", "Recharts"],
-    category: "COMPUTATIONAL RESEARCH",
-    tags: ["NLP", "IndoBERT", "Science Communication", "Discourse Analytics"],
-    status: "Completed",
+    category: "RISET KOMPUTASIONAL",
+    tags: ["NLP", "IndoBERT", "Komunikasi Sains", "Analitik Wacana"],
+    status: "Selesai",
     featured: true,
     year: 2026,
     metrics: [
@@ -464,8 +505,8 @@ export const projects: Project[] = [
   {
     id: "arena-fisikaseru",
     title: "ArenaFisikaSeru",
-    subtitle: "Competitive Physics Assessment Arenas",
-    domain: "Assessment Design + Gamification + Physics Education",
+    subtitle: "Arena Evaluasi Fisika yang Kompetitif",
+    domain: "Perancangan Asesmen + Gamifikasi + Pendidikan Fisika",
     summary:
       "Arena evaluasi kompetitif untuk siswa SMAN 78 Jakarta: fluida, vektor dan kinematika, serta kemagnetan, dengan bonus kecepatan dan klasemen.",
     description:
@@ -475,9 +516,9 @@ export const projects: Project[] = [
     approach:
       "Dibangun sebagai situs statis tanpa proses build di GitHub Pages. Hasil dikirim ke Google Sheets lewat webhook Apps Script, dan CI memeriksa sintaks, tes, serta tautan aset.",
     techStack: ["JavaScript", "HTML/CSS", "Google Apps Script", "GitHub Pages"],
-    category: "EDUCATIONAL TECHNOLOGY",
-    tags: ["Assessment", "Gamification", "Physics Education"],
-    status: "Active Development",
+    category: "TEKNOLOGI PENDIDIKAN",
+    tags: ["Asesmen", "Gamifikasi", "Pendidikan Fisika"],
+    status: "Dikembangkan aktif",
     featured: true,
     year: 2026,
     metrics: [
@@ -493,27 +534,27 @@ export const projects: Project[] = [
   {
     id: "fisikaseru",
     title: "FisikaSeru 3.0",
-    subtitle: "B2C Physics Education Platform",
-    domain: "Interactive Physics Learning + Constructivism + Conceptual Change",
+    subtitle: "Platform Belajar Fisika Interaktif",
+    domain: "Belajar Fisika Interaktif + Konstruktivisme + Perubahan Konseptual",
     summary:
-      "An interactive physics learning platform grounded in Constructivism and Conceptual Change Theory, featuring a 7-stage learning flow, non-skippable reflection, and real-time simulations.",
+      "Platform belajar fisika interaktif dengan alur belajar 7 tahap, refleksi yang tidak bisa dilewati, dan simulasi waktu nyata.",
     description:
-      "FisikaSeru 3.0 reimagines high school physics learning as an active sense-making journey. Built around Conceptual Change Theory, students confront cognitive discrepancies through interactive simulations, engage in structured hypothesis-testing, and complete mandatory reflection steps before formula formalization.",
+      "FisikaSeru 3.0 mengubah belajar fisika SMA menjadi proses mencari makna. Siswa berhadapan dengan ketidakcocokan antara dugaan dan simulasi, menguji hipotesis secara terstruktur, lalu wajib merefleksikannya sebelum masuk ke rumus.",
     problem:
-      "High school physics instruction in Indonesia frequently reduces physical phenomena to formula memorization, fostering fragile understanding and persistent misconceptions that fail during problem transfer.",
+      "Pembelajaran fisika SMA di Indonesia sering menyusut menjadi hafalan rumus. Pemahaman siswa jadi rapuh, dan miskonsepsinya muncul lagi saat soalnya berubah.",
     approach:
-      "Developed a web-native educational architecture featuring a 7-stage constructivist inquiry sequence, Canvas 2D / WebGL rendering with a degradation hierarchy for smooth operation across lower-spec student devices, and state persistence with Zustand & Supabase.",
+      "Dibangun sebagai aplikasi web dengan alur inkuiri konstruktivis 7 tahap. Grafis Canvas 2D dan WebGL menyesuaikan diri dengan kemampuan perangkat siswa, sedangkan kemajuan belajar disimpan dengan Zustand dan Supabase.",
     techStack: ["Next.js 16", "Supabase", "Zustand", "React Three Fiber", "Tailwind CSS"],
-    category: "EDUCATIONAL TECHNOLOGY",
-    tags: ["Constructivism", "Conceptual Change", "Simulation", "EdTech Platform"],
-    status: "Active Development",
+    category: "TEKNOLOGI PENDIDIKAN",
+    tags: ["Konstruktivisme", "Perubahan Konseptual", "Simulasi", "Platform EdTech"],
+    status: "Dikembangkan aktif",
     featured: true,
     year: 2024,
     metrics: [
-      "7-stage constructivist learning flow",
-      "Non-skippable student reflection mechanism",
-      "WebGL degradation hierarchy for multi-device support",
-      "Recipient of PMW UNJ Entrepreneurship Funding 2024",
+      "Alur belajar konstruktivis 7 tahap",
+      "Refleksi siswa yang tidak bisa dilewati",
+      "Grafis WebGL menyesuaikan kemampuan perangkat",
+      "Penerima pendanaan PMW UNJ 2024",
     ],
     githubUrl: "https://github.com/farrelfz/fisikaseru",
     color: "from-emerald-600 to-teal-700",
@@ -521,26 +562,26 @@ export const projects: Project[] = [
   {
     id: "risenologi-jams",
     title: "Risenologi JAMS",
-    subtitle: "Editorial Workflow Communication System",
-    domain: "Research Infrastructure + Journal Management + Workflow Automation",
+    subtitle: "Sistem Alur Kerja dan Komunikasi Redaksi Jurnal",
+    domain: "Infrastruktur Riset + Pengelolaan Jurnal + Otomasi Alur Kerja",
     summary:
-      "A research infrastructure and journal workflow intelligence platform featuring human-in-control communication drafts, Sinta/Arjuna readiness tracking, reviewer registry, and audit trails.",
+      "Platform pengelolaan jurnal dengan draf komunikasi yang disetujui manusia, pemantauan kesiapan Sinta/Arjuna, data mitra bestari, dan jejak audit.",
     description:
-      "Risenologi JAMS (Journal Action Management System) streamlines academic journal editorial operations. Grounded in a 'human-in-control' principle, system-generated notification drafts for authors and reviewers require explicit editorial sign-off before dispatch, ensuring adherence to Indonesian data privacy and editorial governance.",
+      "Risenologi JAMS (Journal Accreditation & Management System) merapikan kerja redaksi jurnal ilmiah. Sistem menyiapkan draf pemberitahuan untuk penulis dan mitra bestari, tetapi redaksi harus menyetujuinya sebelum dikirim. Kendali tetap di tangan manusia.",
     problem:
-      "University student-led and department journals struggle with fragmented submission tracking, unstandardized reviewer timelines, and tedious manual communication across editorial teams.",
+      "Jurnal mahasiswa dan program studi sering kesulitan melacak naskah, menjaga tenggat mitra bestari, dan berkomunikasi antarredaksi secara manual.",
     approach:
-      "Architected an action-trigger editorial workflow featuring Sinta/Arjuna accreditation readiness evaluation, a structured reviewer registry, automated draft templating with 2-way Google Sheets synchronization, and Supabase / Next.js architecture.",
+      "Alur kerja redaksi dipicu oleh tindakan, dilengkapi evaluasi kesiapan akreditasi Sinta/Arjuna, data mitra bestari, dan templat draf yang tersinkron dua arah dengan Google Sheets. Dibangun dengan Next.js dan Supabase.",
     techStack: ["Next.js", "Supabase", "FastAPI", "PostgreSQL", "Google Sheets API", "Vercel"],
-    category: "RESEARCH INFRASTRUCTURE",
-    tags: ["Workflow Automation", "Journal Management", "Editorial Intelligence", "Human-in-Control"],
-    status: "In Development",
+    category: "INFRASTRUKTUR RISET",
+    tags: ["Otomasi Alur Kerja", "Pengelolaan Jurnal", "Redaksi", "Human-in-Control"],
+    status: "Dalam pengembangan",
     featured: true,
     year: 2026,
     metrics: [
-      "Human-in-control draft confirmation protocol",
-      "Sinta & Arjuna accreditation readiness metrics",
-      "Bi-directional Google Sheets synchronization",
+      "Draf komunikasi wajib disetujui redaksi",
+      "Metrik kesiapan akreditasi Sinta dan Arjuna",
+      "Sinkronisasi dua arah dengan Google Sheets",
     ],
     githubUrl: "https://github.com/farrelfz/Risenologi-JAMS",
     demoUrl: "https://risenologi-jams.vercel.app",
@@ -565,13 +606,13 @@ export const secondaryProjects: SecondaryProject[] = [
     tags: ["Next.js", "Prisma", "BullMQ"],
   },
   {
-    title: "Fasilitator Portfolio",
-    description: "Facilitation portfolio showcasing student research workshops (KIR/OPSI), mentoring programs, and academic training decks.",
+    title: "Katalog Fasilitator SKBM",
+    description: "Katalog fasilitator Sekolah KIR Binaan KPM: profil, keahlian, program, dan kontak lewat WhatsApp.",
     githubUrl: "https://github.com/farrelfz/fasilitator",
-    tags: ["Workshops", "Mentorship", "Training"],
+    tags: ["Next.js", "Katalog", "KIR"],
   },
   {
-    title: "Data Science Portfolio",
+    title: "Portofolio Data Science",
     description: "Prediksi attrition karyawan dengan ANN, estimasi premi asuransi, dan prediksi langganan e-commerce dalam aplikasi Streamlit.",
     githubUrl: "https://github.com/farrelfz/data-science-farrelfz",
     siteUrl: "https://farrelfz.github.io/data-science-farrelfz/",
@@ -599,85 +640,85 @@ export const writings: Writing[] = [
   {
     id: "wr-1",
     title: "Mengapa Pendidikan Fisika Membutuhkan Rekonseptualisasi, Bukan Sekadar Alat Baru",
-    category: "PHYSICS EDUCATION",
+    category: "PENDIDIKAN FISIKA",
     excerpt:
       "Tantangan utama dalam pembelajaran fisika bukan sekadar ketiadaan alat interaktif, melainkan bagaimana pedagogi menghubungkan model konseptual siswa dengan representasi fenomena fisik secara bermakna.",
-    readingTime: "6 min",
+    readingTime: "6 menit",
     date: "2025",
     slug: "rekonseptualisasi-pendidikan-fisika",
   },
   {
     id: "wr-2",
     title: "Prinsip Epistemik dalam Merancang AI untuk Riset Pendidikan",
-    category: "AI FOR EDUCATION",
+    category: "AI UNTUK PENDIDIKAN",
     excerpt:
       "Menjelaskan mengapa AI dalam ranah riset ilmiah harus dirancang untuk memperjelas rantai penalaran dan integritas bukti, bukan sekadar meringkas teks tanpa akuntabilitas metodologis.",
-    readingTime: "8 min",
+    readingTime: "8 menit",
     date: "2025",
     slug: "prinsip-epistemik-ai-riset",
   },
   {
     id: "wr-3",
     title: "Membangun Observatory Miskonsepsi: Pembelajaran dari 17.000 Artikel Penelitian",
-    category: "RESEARCH METHODS",
+    category: "METODE RISET",
     excerpt:
       "Catatan teknis dan metodologis di balik pembangunan Conceptra — bagaimana data forensik dan invariant checks mencegah halusinasi data dalam sintesis literatur ilmiah.",
-    readingTime: "10 min",
+    readingTime: "10 menit",
     date: "2024",
     slug: "observatory-miskonsepsi-conceptra",
   },
   {
     id: "wr-4",
     title: "Analisis Wacana Publik Sains: Apa yang Kita Pelajari dari 200.000 Komentar Edukasi?",
-    category: "SCIENCE COMMUNICATION",
+    category: "KOMUNIKASI SAINS",
     excerpt:
       "Refleksi dari analisis korpus YouTube sains Indonesia menggunakan IndoBERT — memetakan pola keingintahuan, skeptisisme, dan penalaran informal masyarakat awam terhadap sains.",
-    readingTime: "7 min",
+    readingTime: "7 menit",
     date: "2024",
     slug: "analisis-wacana-publik-sains",
   },
 ];
 
 export const navigation = [
-  { label: "Projects", href: "/projects" },
+  { label: "Proyek", href: "/projects" },
   { label: "Lab", href: "/laboratory" },
-  { label: "Research", href: "/research" },
-  { label: "Experience", href: "/experience" },
-  { label: "Writing", href: "/writing" },
-  { label: "About", href: "/#about" },
+  { label: "Riset", href: "/research" },
+  { label: "Pengalaman", href: "/experience" },
+  { label: "Tulisan", href: "/writing" },
+  { label: "Tentang", href: "/#about" },
 ];
 
 export const teachingFramework = [
   {
     id: "tf-1",
     abbr: "POE",
-    name: "Predict - Observe - Explain",
+    name: "Predict-Observe-Explain",
     description:
-      "Encouraging active hypothesis formation before running physics simulations, prompting students to confront discrepancies between intuition and physical observation.",
+      "Siswa menebak dulu sebelum simulasi dijalankan, lalu berhadapan dengan selisih antara intuisi dan hasil pengamatannya.",
     color: "from-blue-600 to-indigo-700",
   },
   {
     id: "tf-2",
     abbr: "CCT",
-    name: "Conceptual Change Theory",
+    name: "Teori Perubahan Konseptual",
     description:
-      "Diagnosing deeply rooted preconceptions through diagnostic items to create cognitive conflict and support permanent mental model restructuring.",
+      "Prakonsepsi yang mengakar didiagnosis lewat soal khusus, lalu diguncang dengan konflik kognitif agar model mentalnya tersusun ulang.",
     color: "from-cyan-600 to-teal-700",
   },
   {
     id: "tf-3",
     abbr: "IBL",
-    name: "Guided Inquiry Learning",
+    name: "Inkuiri Terbimbing",
     description:
-      "Structuring student research mentoring (KIR/OPSI) with progressive scaffolds, fostering independent variable isolation, data collection, and scientific argumentation.",
+      "Pembinaan riset siswa (KIR/OPSI) berjalan bertahap: memisahkan variabel, mengumpulkan data, sampai menyusun argumen ilmiah.",
     color: "from-violet-600 to-purple-700",
   },
   {
     id: "tf-4",
     abbr: "MER",
-    name: "Multiple External Representations",
+    name: "Representasi Majemuk",
     description:
-      "Integrating analytical equations, dynamic phase diagrams, and real-time canvas simulations to anchor multi-perspective physics understanding.",
+      "Persamaan, diagram, dan simulasi waktu nyata dipakai bersama agar satu gejala fisika dipahami dari beberapa sudut.",
     color: "from-amber-600 to-orange-700",
   },
 ];
@@ -686,17 +727,17 @@ export const timeline = [
   {
     year: "2022",
     type: "education",
-    title: "Enrolled in Pendidikan Fisika — UNJ",
+    title: "Mulai Kuliah Pendidikan Fisika di UNJ",
     description:
-      "Began undergraduate study at Universitas Negeri Jakarta, building deep foundations in physics content, pedagogy, cognitive psychology, and educational research.",
+      "Memulai studi sarjana di Universitas Negeri Jakarta dan mendalami fisika, pedagogi, psikologi kognitif, serta riset pendidikan.",
     highlight: false,
   },
   {
     year: "2024",
     type: "achievement",
-    title: "Kadiv HIK KPM UNJ & Scientific Comm.",
+    title: "Kepala Divisi HIK, KPM UNJ",
     description:
-      "Led scientific communication division at Kelompok Peneliti Muda UNJ, coordinating research media dissemination, scholarly podcasts, and departmental publications.",
+      "Memimpin divisi komunikasi ilmiah Kelompok Peneliti Muda UNJ: diseminasi riset, siniar ilmiah, dan publikasi organisasi.",
     highlight: false,
   },
   {
@@ -718,9 +759,9 @@ export const timeline = [
   {
     year: "2026",
     type: "research",
-    title: "Conceptra & Kok Bisa? Analytics",
+    title: "Conceptra dan Kok Bisa? Analytics",
     description:
-      "Built a literature-mining and discourse-analytics system for physics education research — OpenAlex integration, NLP extraction, and graph modeling of physics misconceptions and science communication patterns.",
+      "Membangun sistem penambangan literatur dan analitik wacana untuk riset pendidikan fisika dengan OpenAlex, NLP, dan pemodelan graf.",
     highlight: true,
   },
   {
@@ -728,7 +769,7 @@ export const timeline = [
     type: "education",
     title: "PPKD Jakarta Pusat — Data Science",
     description:
-      "Completed intensive vocational training in Python data engineering, predictive machine learning pipelines, and applied AI systems.",
+      "Menuntaskan pelatihan vokasi intensif: rekayasa data dengan Python, machine learning prediktif, dan sistem AI terapan.",
     highlight: false,
   },
 ];

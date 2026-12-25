@@ -9,7 +9,7 @@ const ResearchPage = () => {
   return (
     <>
       <PageHeader
-        title="Computational Research for Physics Education"
+        title="Riset komputasional untuk pendidikan fisika"
         lead="Membangun pendekatan terukur yang menggabungkan teori perubahan konseptual fisika dengan pemrosesan bahasa alami (NLP), rekayasa knowledge graph, dan sistem AI untuk mempercepat sintesis bukti riset pendidikan."
       />
 
@@ -18,7 +18,7 @@ const ResearchPage = () => {
           <div className="container-max">
             <FadeIn delay={0.1}>
               <h2 className="h-display text-3xl sm:text-4xl text-foreground mt-2 mb-10">
-                Research Domains
+                Bidang riset
               </h2>
             </FadeIn>
 
@@ -42,7 +42,7 @@ const ResearchPage = () => {
                     </div>
 
                     <div>
-                      <div className="text-xs font-semibold text-foreground/80 mb-2 uppercase tracking-wider">Focus Areas</div>
+                      <div className="text-xs font-semibold text-foreground/80 mb-2 uppercase tracking-wider">Fokus</div>
                       <div className="flex flex-wrap gap-1.5">
                         {pillar.topics.map((t) => (
                           <span key={t} className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted text-foreground/70 border border-border/50">
@@ -64,7 +64,7 @@ const ResearchPage = () => {
           <div className="container-max">
             <FadeIn delay={0.1}>
               <h2 className="h-display text-3xl sm:text-4xl text-foreground mt-2 mb-4">
-                The Research & Systems Ecosystem
+                Bagaimana semuanya terhubung
               </h2>
               <p className="text-sm text-muted-foreground max-w-2xl mb-12 leading-relaxed">
                 Bagaimana integrasi antara ranah Pendidikan Fisika, Metode Komputasional, dan EdTech saling menopang dalam riset dan implementasi nyata.
@@ -76,9 +76,9 @@ const ResearchPage = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-center md:text-left">
                   <div className="p-5 rounded-2xl border bg-background/80 flex flex-col gap-2">
                     <div className="text-xs font-bold uppercase text-primary flex items-center gap-1.5">
-                      <Atom size={14} /> Domain Foundation
+                      <Atom size={14} /> Landasan
                     </div>
-                    <div className="font-extrabold text-foreground text-base">Physics Education</div>
+                    <div className="font-extrabold text-foreground text-base">Pendidikan Fisika</div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
                       Menyediakan landasan teoritis: teori perubahan konseptual, taksonomi miskonsepsi fisika, dan desain inkuiri terbimbing.
                     </p>
@@ -86,19 +86,19 @@ const ResearchPage = () => {
 
                   <div className="p-5 rounded-2xl border bg-background/80 flex flex-col gap-2">
                     <div className="text-xs font-bold uppercase text-primary flex items-center gap-1.5">
-                      <Cpu size={14} /> Analytical Engines
+                      <Cpu size={14} /> Mesin analisis
                     </div>
-                    <div className="font-extrabold text-foreground text-base">AI & NLP Methods</div>
+                    <div className="font-extrabold text-foreground text-base">Metode AI dan NLP</div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Menyediakan kapabilitas analisis data skala besar: transformer IndoBERT, embedding semantik, dan graph modeling.
+                      Menyediakan kapabilitas analisis data skala besar: transformer IndoBERT, embedding semantik, dan pemodelan graf.
                     </p>
                   </div>
 
                   <div className="p-5 rounded-2xl border bg-background/80 flex flex-col gap-2">
                     <div className="text-xs font-bold uppercase text-primary flex items-center gap-1.5">
-                      <Layers size={14} /> Learning Environment
+                      <Layers size={14} /> Ruang belajar
                     </div>
-                    <div className="font-extrabold text-foreground text-base">Educational Technology</div>
+                    <div className="font-extrabold text-foreground text-base">Teknologi Pendidikan</div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
                       Mengimplementasikan ruang belajar aktif: alur inkuiri 7-tahap, simulasi Canvas 2D/WebGL, dan alur kerja editorial ilmiah.
                     </p>
@@ -110,11 +110,11 @@ const ResearchPage = () => {
                     <GitBranch size={14} className="text-accent-text" /> Pemetaan Proyek terhadap Arsitektur:
                   </div>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    <li><strong className="text-foreground">Conceptra:</strong> Knowledge Graph Miskonsepsi Fisika (17.755 artikel + OpenAlex audit)</li>
+                    <li><strong className="text-foreground">Conceptra:</strong> Knowledge Graph Miskonsepsi Fisika (17.755 artikel + audit OpenAlex)</li>
                     <li><strong className="text-foreground">PHYSION / PERC Engine:</strong> Asisten riset RAG dari korpus OpenAlex dengan DOI sumber</li>
                     <li><strong className="text-foreground">Kok Bisa? Analytics:</strong> Analisis wacana publik sains (202.429 komentar + IndoBERT)</li>
                     <li><strong className="text-foreground">FisikaSeru 3.0:</strong> Ekosistem belajar fisika interaktif berbasis perubahan konseptual</li>
-                    <li><strong className="text-foreground">Risenologi JAMS:</strong> Otomasi komunikasi editorial jurnal berbasis human-in-control</li>
+                    <li><strong className="text-foreground">Risenologi JAMS:</strong> Otomasi komunikasi editorial jurnal dengan persetujuan manusia</li>
                   </ul>
                 </div>
               </div>
@@ -130,7 +130,7 @@ const ResearchPage = () => {
           <div className="container-max">
             <FadeIn delay={0.1}>
               <h2 className="h-display text-3xl sm:text-4xl text-foreground mt-2 mb-10">
-                Methodology & Tech Stack
+                Metode dan teknologi
               </h2>
             </FadeIn>
 

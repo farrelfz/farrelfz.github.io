@@ -8,7 +8,7 @@ import { Sparkles, ExternalLink, RefreshCw } from "lucide-react";
 interface Node {
   id: string;
   label: string;
-  category: "Core" | "Domain" | "Environment" | "Tools" | "Platform" | "Method";
+  category: "Inti" | "Bidang" | "Lingkungan" | "Alat" | "Platform" | "Metode";
   color: string;
   radius: number;
   x: number;
@@ -30,31 +30,31 @@ const INITIAL_NODES: Node[] = [
   {
     id: "center",
     label: "Farrel Dava",
-    category: "Core",
+    category: "Inti",
     color: "#0284c7",
     radius: 28,
     x: 0,
     y: 0,
     vx: 0,
     vy: 0,
-    description: "Physics Education Researcher · EdTech Developer · AI for Education di Universitas Negeri Jakarta.",
+    description: "Peneliti pendidikan fisika dan pengembang EdTech di Universitas Negeri Jakarta.",
   },
   {
     id: "per",
-    label: "Physics Education (PER)",
-    category: "Domain",
+    label: "Pendidikan Fisika",
+    category: "Bidang",
     color: "#0e7490",
     radius: 22,
     x: -140,
     y: -80,
     vx: 0,
     vy: 0,
-    description: "Fondasi domain pedagogi: diagnosis miskonsepsi fisika, conceptual change theory, dan scaffolding inkuiri terbimbing.",
+    description: "Fondasi domain pedagogi: diagnosis miskonsepsi, teori perubahan konseptual, dan inkuiri terbimbing.",
   },
   {
     id: "edtech",
-    label: "Educational Technology",
-    category: "Environment",
+    label: "Teknologi Pendidikan",
+    category: "Lingkungan",
     color: "#3b82f6",
     radius: 22,
     x: 140,
@@ -65,16 +65,16 @@ const INITIAL_NODES: Node[] = [
   },
   {
     id: "ai",
-    label: "AI & Computational Research",
-    category: "Tools",
+    label: "AI & Riset Komputasional",
+    category: "Alat",
     color: "#8b5cf6",
     radius: 22,
     x: 0,
     y: 150,
     vx: 0,
     vy: 0,
-    description: "Perangkat analisis komputasional: NLP extraction, knowledge graph OpenAlex, dan graph modeling untuk riset pendidikan fisika.",
-    metric: "NLP + OpenAlex Pipeline",
+    description: "Perangkat analisis komputasional: ekstraksi NLP, knowledge graph OpenAlex, dan pemodelan graf untuk riset pendidikan fisika.",
+    metric: "Pipeline NLP + OpenAlex",
   },
   {
     id: "conceptra",
@@ -106,8 +106,8 @@ const INITIAL_NODES: Node[] = [
   },
   {
     id: "indobert",
-    label: "IndoBERT Discourse Mining",
-    category: "Method",
+    label: "Analitik Wacana IndoBERT",
+    category: "Metode",
     color: "#7c3aed",
     radius: 17,
     x: 170,
@@ -120,8 +120,8 @@ const INITIAL_NODES: Node[] = [
   },
   {
     id: "scaffolding",
-    label: "KIR / OPSI Mentoring",
-    category: "Method",
+    label: "Pembinaan KIR/OPSI",
+    category: "Metode",
     color: "#f59e0b",
     radius: 16,
     x: -220,
@@ -142,7 +142,7 @@ const INITIAL_NODES: Node[] = [
     vx: 0,
     vy: 0,
     description: "Sistem otomasi manajemen editorial jurnal mahasiswa dengan metrik kesiapan akreditasi Sinta/Arjuna.",
-    metric: "Workflow Automation",
+    metric: "Otomasi alur kerja",
     link: "https://github.com/farrelfz/Risenologi-JAMS",
   },
   {
@@ -445,12 +445,12 @@ export function ResearchKnowledgeGraph() {
           <div>
             <FadeIn delay={0.1}>
               <h2 className="h-display text-3xl sm:text-4xl text-foreground mt-2 mb-2">
-                Research <span className="text-accent-text">Knowledge Graph</span>
+                Peta <span className="text-accent-text">riset</span>
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
-                Peta interaktif hubungan konseptual antara pedagogi fisika, educational technology, dan artificial intelligence. Klik atau geser simpul untuk menjelajah keterkaitan riset.
+                Peta interaktif hubungan konseptual antara pedagogi fisika, teknologi pendidikan, dan kecerdasan buatan. Klik atau geser simpul untuk menjelajah keterkaitan riset.
               </p>
             </FadeIn>
           </div>

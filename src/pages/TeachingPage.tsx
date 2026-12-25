@@ -5,8 +5,8 @@ import { PageHeader } from "@/components/layout/PageHeader";
 const TeachingPage = () => (
   <>
     <PageHeader
-      title="Engineering Understanding"
-      lead="My approach to teaching physics is grounded in cognitive science and human-centered learning design. I don't just teach equations; I help students construct robust mental models of the physical world."
+      title="Merancang pemahaman"
+      lead="Saya mengajar fisika dengan pijakan ilmu kognitif. Bukan sekadar rumus, melainkan membantu siswa membangun model mental yang kokoh tentang dunia fisik."
     />
     <TeachingSection />
     <Philosophy />

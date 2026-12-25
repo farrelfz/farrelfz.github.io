@@ -49,7 +49,7 @@ export function ArticleCard({ article, headingLevel = "h3" }: ArticleCardProps) 
             className="group/link flex items-center gap-1.5 text-xs font-bold text-foreground transition-colors hover:text-accent-text"
           >
             <PenLine size={13} aria-hidden="true" />
-            Read Article
+            Baca tulisan
             <ArrowRight
               size={12}
               aria-hidden="true"

@@ -1,6 +1,6 @@
 # farrelfz.github.io
 
-Portfolio pribadi **Muhamad Farrel Dava Fauzan** — Physics Education Researcher, EdTech Developer, AI for Education.
+Portfolio pribadi **Muhamad Farrel Dava Fauzan** — peneliti pendidikan fisika dan pengembang EdTech.
 
 Situs: https://farrelfz.github.io/
 

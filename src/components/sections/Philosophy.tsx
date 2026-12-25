@@ -19,24 +19,23 @@ export function Philosophy() {
           <div>
             <FadeIn delay={0.1}>
               <h2 className="h-display text-4xl sm:text-5xl lg:text-[3.5rem] text-foreground mb-6 leading-[1.05]">
-                A Philosophy
+                Filosofi
                 <br />
-                <span className="text-accent-text">of Learning</span>
+                <span className="text-accent-text">belajar</span>
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-base text-muted-foreground leading-relaxed mb-8">
-                My work at the intersection of physics, AI, and education is guided by a set of
-                deeply held convictions about how humans learn, how technology should serve learning,
-                and what education should ultimately enable.
+                Pekerjaan saya di antara fisika, AI, dan pendidikan berpijak pada empat keyakinan
+                tentang cara manusia belajar dan cara teknologi seharusnya membantunya.
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
               <div className="p-5 rounded-2xl border bg-card">
                 <Quote size={20} className="text-muted-foreground/40 mb-3" />
                 <p className="text-sm text-muted-foreground leading-relaxed italic">
-                  "The goal of education is not to fill a bucket but to light a fire — and in physics,
-                  every equation is a window into a universe that can be experienced, not just calculated."
+                  "Pendidikan bukan mengisi ember, melainkan menyalakan api. Dalam fisika, setiap
+                  persamaan adalah jendela ke semesta yang bisa dialami, bukan hanya dihitung."
                 </p>
                 <p className="text-xs font-medium text-muted-foreground/60 mt-3">— Farrel Dava</p>
               </div>

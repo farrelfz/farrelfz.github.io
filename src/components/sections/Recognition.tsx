@@ -13,7 +13,7 @@ export function Recognition() {
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <FadeIn delay={0.1}>
-              <h2 className="h-display text-3xl text-foreground sm:text-4xl">Awards &amp; Recognition</h2>
+              <h2 className="h-display text-3xl text-foreground sm:text-4xl">Penghargaan</h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -28,7 +28,7 @@ export function Recognition() {
               to="/experience"
               className="group inline-flex items-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wider text-accent-text hover:underline"
             >
-              Full Experience &amp; Awards
+              Pengalaman dan penghargaan
               <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
             </Link>
           </FadeIn>

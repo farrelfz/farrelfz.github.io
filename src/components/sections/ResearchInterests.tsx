@@ -14,7 +14,7 @@ export function ResearchInterests() {
           <div>
             <FadeIn delay={0.1}>
               <h2 className="h-display text-3xl sm:text-4xl text-foreground">
-                Research Interests
+                Minat riset
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
@@ -29,7 +29,7 @@ export function ResearchInterests() {
               to="/research"
               className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-accent-text hover:underline"
             >
-              Explore Full Research Profile <ArrowRight size={14} />
+              Lihat profil riset <ArrowRight size={14} />
             </Link>
           </FadeIn>
         </div>

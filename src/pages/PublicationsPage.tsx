@@ -16,7 +16,7 @@ const PublicationsPage = () => {
   return (
     <>
       <PageHeader
-        title="Research & Selected Works"
+        title="Publikasi dan karya"
         lead="Artikel terbit, sistem riset komputasional, pipeline analisis wacana sains, dan repositori pengetahuan pendidikan fisika."
       />
 
@@ -136,7 +136,7 @@ const PublicationsPage = () => {
                             })
                           }
                           className="h-auto rounded-xl border bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20 hover:text-primary shadow-sm"
-                          title="Generate Sitasi Akademik (BibTeX / APA / IEEE)"
+                          title="Buat sitasi akademik (BibTeX / APA / IEEE)"
                         >
                           <Quote />
                           Sitasi

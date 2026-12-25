@@ -11,24 +11,24 @@ const socialLinks = [
 
 const footerNav = [
   {
-    heading: "Research & Work",
+    heading: "Riset dan Karya",
     links: [
-      { label: "Research", href: "/research" },
-      { label: "Projects", href: "/projects" },
+      { label: "Riset", href: "/research" },
+      { label: "Proyek", href: "/projects" },
       { label: "Lab", href: "/laboratory" },
-      { label: "Writing", href: "/writing" },
-      { label: "Selected Works", href: "/publications" },
-      { label: "Teaching", href: "/teaching" },
+      { label: "Tulisan", href: "/writing" },
+      { label: "Publikasi", href: "/publications" },
+      { label: "Mengajar", href: "/teaching" },
     ],
   },
   {
-    heading: "Profile",
+    heading: "Profil",
     links: [
-      { label: "About", href: "/#about" },
-      { label: "Experience", href: "/experience" },
-      { label: "Timeline", href: "/timeline" },
+      { label: "Tentang", href: "/#about" },
+      { label: "Pengalaman", href: "/experience" },
+      { label: "Linimasa", href: "/timeline" },
       { label: "CV", href: "/cv" },
-      { label: "Contact", href: "/contact" },
+      { label: "Kontak", href: "/contact" },
     ],
   },
 ];
@@ -51,11 +51,11 @@ export function Footer() {
               </div>
               <div>
                 <span className="text-base font-bold tracking-tight text-foreground block">Muhamad Farrel Dava Fauzan</span>
-                <span className="text-[11px] text-muted-foreground">Physics Education · UNJ</span>
+                <span className="text-[11px] text-muted-foreground">Pendidikan Fisika · UNJ</span>
               </div>
             </Link>
             <p className="text-xs text-muted-foreground leading-relaxed max-w-sm mb-6">
-              Physics Education Researcher, Educational Technology Developer & AI for Education practitioner. Building evidence-based educational systems.
+              Meneliti miskonsepsi fisika dan membangun perangkat belajar yang berpijak pada bukti.
             </p>
             <div className="flex items-center gap-2">
               {socialLinks.map(({ icon: Icon, href, label }) => (
@@ -121,7 +121,7 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <span className="size-1.5 rounded-full bg-primary animate-pulse" />
-              Open to research collaboration
+              Terbuka untuk kolaborasi riset
             </span>
           </div>
         </div>

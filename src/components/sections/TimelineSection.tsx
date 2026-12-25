@@ -6,12 +6,12 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Code2, FileText, GraduationCap, Star, Trophy, ChevronLeft, ChevronRight } from "lucide-react";
 
-const typeConfig: Record<string, { icon: React.ReactNode; color: string; dot: string; gradient: string }> = {
-  research:    { icon: <Star size={16} />,       color: "text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20", dot: "bg-violet-500",  gradient: "from-violet-500 to-purple-500" },
-  project:     { icon: <Code2 size={16} />,      color: "text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20",        dot: "bg-blue-500",    gradient: "from-blue-500 to-indigo-500" },
-  publication: { icon: <FileText size={16} />,   color: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20", dot: "bg-emerald-500", gradient: "from-emerald-500 to-teal-500" },
-  achievement: { icon: <Trophy size={16} />,     color: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",    dot: "bg-amber-500",   gradient: "from-amber-500 to-orange-500" },
-  education:   { icon: <GraduationCap size={16} />, color: "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20",    dot: "bg-rose-500",    gradient: "from-rose-500 to-pink-500" },
+const typeConfig: Record<string, { label: string; icon: React.ReactNode; color: string; dot: string; gradient: string }> = {
+  research:    { label: "Riset", icon: <Star size={16} />,       color: "text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20", dot: "bg-violet-500",  gradient: "from-violet-500 to-purple-500" },
+  project:     { label: "Proyek", icon: <Code2 size={16} />,      color: "text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20",        dot: "bg-blue-500",    gradient: "from-blue-500 to-indigo-500" },
+  publication: { label: "Publikasi", icon: <FileText size={16} />,   color: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20", dot: "bg-emerald-500", gradient: "from-emerald-500 to-teal-500" },
+  achievement: { label: "Prestasi", icon: <Trophy size={16} />,     color: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",    dot: "bg-amber-500",   gradient: "from-amber-500 to-orange-500" },
+  education:   { label: "Pendidikan", icon: <GraduationCap size={16} />, color: "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20",    dot: "bg-rose-500",    gradient: "from-rose-500 to-pink-500" },
 };
 
 export function TimelineSection() {
@@ -38,12 +38,12 @@ export function TimelineSection() {
           <div>
             <FadeIn delay={0.1}>
               <h2 className="h-display text-4xl sm:text-5xl text-foreground mt-2 mb-2">
-                Milestones & <span className="text-accent-text">History</span>
+                Tonggak <span className="text-accent-text">perjalanan</span>
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
-                Key milestones in research, projects, publications, and education.
+                Riset, proyek, prestasi, dan pendidikan sejak 2022.
               </p>
             </FadeIn>
           </div>
@@ -54,7 +54,7 @@ export function TimelineSection() {
               variant="outline"
               size="icon"
               onClick={handlePrev}
-              aria-label="Previous milestone"
+              aria-label="Tonggak sebelumnya"
               className="rounded-full"
             >
               <ChevronLeft />
@@ -63,7 +63,7 @@ export function TimelineSection() {
               variant="outline"
               size="icon"
               onClick={handleNext}
-              aria-label="Next milestone"
+              aria-label="Tonggak berikutnya"
               className="rounded-full"
             >
               <ChevronRight />
@@ -95,7 +95,7 @@ export function TimelineSection() {
                   <span className="font-mono text-2xl font-black text-muted-foreground/60">{currentItem.year}</span>
                   <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border ${cfg.color}`}>
                     {cfg.icon}
-                    {currentItem.type.charAt(0).toUpperCase() + currentItem.type.slice(1)}
+                    {cfg.label}
                   </span>
                 </div>
 
@@ -125,7 +125,7 @@ export function TimelineSection() {
                 setActiveIndex(i);
               }}
               className="size-11 rounded-full p-0 group/dot hover:bg-transparent"
-              aria-label={`Go to milestone ${i + 1}`}
+              aria-label={`Buka tonggak ${i + 1}`}
             >
               <span
                 className={cn(

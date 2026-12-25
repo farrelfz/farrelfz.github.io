@@ -6,19 +6,19 @@ import { cn } from "@/lib/utils";
 import { FileText } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 
-const categories = ["All", ...Array.from(new Set(writings.map((w) => w.category)))];
+const categories = ["Semua", ...Array.from(new Set(writings.map((w) => w.category)))];
 
 const WritingPage = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState("Semua");
 
-  const filtered = activeCategory === "All"
+  const filtered = activeCategory === "Semua"
     ? writings
     : writings.filter((w) => w.category === activeCategory);
 
   return (
     <>
       <PageHeader
-        title="Writing & Perspectives"
+        title="Tulisan dan perspektif"
         lead="Tulisan konseptual, analisis pedagogi, dan catatan teknis di seputar pendidikan fisika, penerapan kecerdasan buatan, dan komunikasi sains."
       />
 
@@ -55,7 +55,7 @@ const WritingPage = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => setActiveCategory("All")}
+                    onClick={() => setActiveCategory("Semua")}
                   >
                     Tampilkan semua tulisan
                   </Button>

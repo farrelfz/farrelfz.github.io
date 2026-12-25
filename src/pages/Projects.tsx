@@ -9,7 +9,7 @@ const ProjectsPage = () => {
   return (
     <>
       <PageHeader
-        title="Research Systems & Educational Platforms"
+        title="Sistem riset dan platform belajar"
         lead="Koleksi sistem komputasional, knowledge graph miskonsepsi fisika, analitik diskursus sains publik, serta platform pembelajaran interaktif berbasis riset."
       />
 
@@ -18,7 +18,7 @@ const ProjectsPage = () => {
           <div className="container-max">
             <div className="mb-10">
               <h2 className="h-display text-3xl sm:text-4xl text-foreground mt-2">
-                Flagship Projects
+                Proyek unggulan
               </h2>
             </div>
 
@@ -32,7 +32,7 @@ const ProjectsPage = () => {
             <div>
               <div className="mb-8">
                 <h3 className="h-display text-2xl sm:text-3xl text-foreground mt-1">
-                  Secondary & Exploratory Repositories
+                  Repositori lainnya
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1">
                   Repositori terverifikasi untuk pengolahan teks edukatif, modul data science, dan alat bantu fasilitasi.
@@ -51,7 +51,7 @@ const ProjectsPage = () => {
                               href={item.siteUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`${item.title} live site`}
+                              aria-label={`${item.title} versi langsung`}
                               className="-m-2 flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground transition-colors"
                             >
                               <Globe size={16} aria-hidden="true" />
@@ -61,7 +61,7 @@ const ProjectsPage = () => {
                             href={item.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`${item.title} repository on GitHub`}
+                            aria-label={`${item.title} di GitHub`}
                             className="-m-2 flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground transition-colors"
                           >
                             <Github size={16} aria-hidden="true" />

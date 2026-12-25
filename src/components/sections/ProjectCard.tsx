@@ -10,11 +10,11 @@ import type { Project } from "@/data/portfolio";
 /** Status → badge treatment. Categorical colour is intentional here (it encodes
  *  project lifecycle stage), so raw palette classes are used deliberately. */
 const STATUS_STYLES: Record<string, string> = {
-  "Active Development": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-  Prototype:
+  "Dikembangkan aktif": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
+  Purwarupa:
     "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-  Completed: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-  "In Development": "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+  Selesai: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+  "Dalam pengembangan": "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
 };
 
 interface ProjectCardProps {
@@ -58,7 +58,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.metrics && project.metrics.length > 0 && (
             <div className="mb-6 rounded-2xl border border-border/50 bg-muted/50 p-3.5">
               <div className="mb-1.5 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-foreground">
-                <Sparkles size={12} className="text-accent-text" aria-hidden="true" /> Evidence &amp; Metrics:
+                <Sparkles size={12} className="text-accent-text" aria-hidden="true" /> Bukti dan metrik
               </div>
               <ul className="grid grid-cols-1 gap-1 text-[11px] text-muted-foreground">
                 {project.metrics.map((metric) => (
@@ -93,7 +93,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               className="group/link inline-flex items-center gap-1.5 text-xs font-bold text-foreground transition-colors hover:text-accent-text"
             >
               <Layers size={13} aria-hidden="true" />
-              View Full Case Study
+              Studi kasus
               <ArrowRight
                 size={12}
                 aria-hidden="true"
@@ -121,10 +121,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${project.title} repository on GitHub`}
+                    aria-label={`${project.title} di GitHub`}
                   >
                     <Github />
-                    Repository
+                    Repositori
                   </a>
                 </Button>
               )}
