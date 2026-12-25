@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   achievements,
+  certifications,
   coreExpertise,
   experiences,
   profile,
@@ -161,6 +162,27 @@ const CvPage = () => {
               {pub.doi ? `doi.org/${pub.doi}` : "Buka artikel"}
             </a>
           </p>
+        ))}
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="border-b pb-1 text-base font-bold">Sertifikasi</h2>
+        {certifications.map((cert) => (
+          <div key={cert.id} className="break-inside-avoid flex flex-col gap-0.5">
+            <div className="flex flex-wrap justify-between gap-x-4">
+              <span>
+                <span className="font-semibold">{cert.title}</span> — {cert.issuer}
+              </span>
+              <span className="font-mono text-xs text-muted-foreground">{cert.year}</span>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {cert.detail}
+              {cert.validity ? ` · ${cert.validity}` : ""} ·{" "}
+              <a href={cert.pdf} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">
+                Lihat PDF
+              </a>
+            </p>
+          </div>
         ))}
       </section>
 

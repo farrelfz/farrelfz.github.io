@@ -1,7 +1,8 @@
-import { experiences, achievements } from "@/data/portfolio";
+import { experiences, achievements, certifications } from "@/data/portfolio";
 import { FadeIn } from "@/components/ui/AnimationPrimitives";
 import { getIcon } from "@/lib/icons";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, FileText } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 const ExperiencePage = () => {
@@ -109,6 +110,60 @@ const ExperiencePage = () => {
                   </div>
                   );
                 })}
+              </div>
+            </div>
+
+            {/* Section 7: Sertifikasi */}
+            <div id="sertifikasi" className="mt-20 scroll-mt-28">
+              <div className="mb-8">
+                <h2 className="h-display text-3xl sm:text-4xl text-foreground mt-2">
+                  Sertifikasi
+                </h2>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Sertifikat kompetensi nasional dan pelatihan vokasi bidang sains data.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {certifications.map((cert) => (
+                  <div key={cert.id} className="rounded-2xl border bg-card overflow-hidden flex flex-col">
+                    <a
+                      href={cert.pdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block bg-muted/40 p-4"
+                      aria-label={`Buka ${cert.title} (PDF)`}
+                    >
+                      <img
+                        src={cert.preview}
+                        alt={`Pratinjau ${cert.title}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="mx-auto h-64 w-auto max-w-full rounded-md object-contain shadow-sm"
+                      />
+                    </a>
+                    <div className="p-6 flex flex-col gap-2 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-bold text-muted-foreground">{cert.date}</span>
+                        {cert.validity && (
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-muted text-foreground/70 border">
+                            {cert.validity}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="font-bold text-base text-foreground leading-snug">{cert.title}</h3>
+                      <p className="text-xs font-semibold text-accent-text">{cert.issuer}</p>
+                      <p className="text-xs text-muted-foreground">{cert.detail}</p>
+                      <div className="mt-auto pt-3">
+                        <Button asChild size="sm" variant="outline">
+                          <a href={cert.pdf} target="_blank" rel="noopener noreferrer">
+                            <FileText /> Lihat sertifikat (PDF)
+                          </a>
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

@@ -366,6 +366,53 @@ export const achievements = [
   },
 ];
 
+/** Sertifikasi kompetensi dan pelatihan, berkas asli di `public/certificates/`. */
+export interface Certification {
+  id: string;
+  title: string;
+  issuer: string;
+  detail: string;
+  date: string;
+  year: string;
+  validity?: string;
+  pdf: string;
+  preview: string;
+}
+
+export const certifications: Certification[] = [
+  {
+    id: "cert-bnsp-ads",
+    title: "Sertifikat Kompetensi BNSP — Ilmuwan Data Muda (Associate Data Scientist)",
+    issuer: "BNSP · LSP Teknologi Data Digital Indonesia",
+    detail: "Bidang Kecerdasan Buatan (Artificial Intelligence)",
+    date: "29 Juni 2026",
+    year: "2026",
+    validity: "Berlaku 3 tahun",
+    pdf: "/certificates/sertifikat-bnsp-associate-data-scientist.pdf",
+    preview: "/certificates/sertifikat-bnsp-associate-data-scientist.webp",
+  },
+  {
+    id: "cert-ppkd-ds",
+    title: "Pelatihan Kerja Berbasis Kompetensi — Data Scientist",
+    issuer: "PPKD Jakarta Barat · Disnakertransgi DKI Jakarta",
+    detail: "Angkatan 2 Tahun 2026, 160 jam pelatihan (25 Mei–26 Juni 2026)",
+    date: "26 Juni 2026",
+    year: "2026",
+    pdf: "/certificates/sertifikat-ppkd-jakarta-barat-data-scientist.pdf",
+    preview: "/certificates/sertifikat-ppkd-jakarta-barat-data-scientist.webp",
+  },
+  {
+    id: "cert-ppkd-best",
+    title: "Peserta Terbaik — Pelatihan & Uji Kompetensi Data Science / Scientist",
+    issuer: "PPKD Jakarta Barat · Disnakertransgi DKI Jakarta",
+    detail: "Dinyatakan sebagai peserta terbaik pelatihan 25 Mei–26 Juni 2026",
+    date: "26 Juni 2026",
+    year: "2026",
+    pdf: "/certificates/sertifikat-ppkd-jakarta-barat-peserta-terbaik.pdf",
+    preview: "/certificates/sertifikat-ppkd-jakarta-barat-peserta-terbaik.webp",
+  },
+];
+
 /** Artikel terbit. */
 export const publications: (CitationItem & { url: string; article: NonNullable<CitationItem["article"]> })[] = [
   {
@@ -802,9 +849,9 @@ export const timeline = [
   {
     year: "2026",
     type: "education",
-    title: "PPKD Jakarta Pusat — Data Science",
+    title: "PPKD Jakarta Barat — Data Scientist",
     description:
-      "Menuntaskan pelatihan vokasi intensif: rekayasa data dengan Python, machine learning prediktif, dan sistem AI terapan.",
+      "Menuntaskan pelatihan vokasi berbasis kompetensi 160 jam pelatihan (25 Mei–26 Juni 2026): rekayasa data dengan Python, machine learning prediktif, dan sistem AI terapan.",
     highlight: false,
   },
 ];
