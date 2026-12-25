@@ -56,7 +56,7 @@ const PublicationsPage = () => {
 
             <h2 className="h-display text-3xl text-foreground">Karya komputasional</h2>
             <p className="mb-6 mt-2 text-sm text-muted-foreground">
-              Kode sumber tiap karya bisa diperiksa langsung di GitHub.
+              Tiap karya bisa diperiksa lewat situs atau repositorinya.
             </p>
 
             <StaggerContainer className="flex flex-col gap-6">
@@ -132,7 +132,7 @@ const PublicationsPage = () => {
                               year: item.year,
                               type: "Software / Research Platform",
                               publisher: "Universitas Negeri Jakarta",
-                              url: item.githubUrl || "https://github.com/farrelfz",
+                              url: item.githubUrl || item.demoUrl || "https://github.com/farrelfz",
                             })
                           }
                           className="h-auto rounded-xl border bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20 hover:text-primary shadow-sm"

@@ -411,11 +411,66 @@ export interface Project {
   githubUrl?: string;
   demoUrl?: string;
   preview?: string;
+  /** Bagian produk yang punya alamat sendiri. */
+  parts?: { title: string; description: string; url: string }[];
   note?: string;
   color?: string;
 }
 
 export const projects: Project[] = [
+  {
+    id: "fisikaseru",
+    title: "FisikaSeru",
+    subtitle: "Laboratorium dan Platform Belajar Fisika SMA",
+    domain: "Laboratorium Virtual + Diagnosis Miskonsepsi + Perubahan Konseptual",
+    summary:
+      "Platform fisika SMA yang sudah tayang di fisikaseru.com. Siswa menebak, mengukur di lab virtual, lalu membandingkan data dengan dugaannya. Guru bisa menyusun modul ajar, LKPD, soal, dan rubrik.",
+    description:
+      "FisikaSeru menyatukan empat ruang dalam satu alur belajar: Materi, Laboratorium, Arena, dan Teach. Lab Kalor Adaptif membuka percobaan dengan tes diagnostik empat tingkat, lalu memilih eksperimen dari miskonsepsi yang paling kuat muncul. Setelah mengambil data yang sengaja dibuat berderau, siswa menulis refleksi dan berdiskusi dengan Si Dul, program AI yang mengajukan pertanyaan, bukan memberi jawaban.",
+    problem:
+      "Pembelajaran fisika SMA di Indonesia sering menyusut menjadi hafalan rumus. Pemahaman siswa jadi rapuh, dan miskonsepsinya muncul lagi saat soalnya berubah.",
+    approach:
+      "Satu aplikasi Next.js melayani lima subdomain. Setiap simulasi menampilkan persamaan, variabel SI, asumsi, dan batas validitasnya. Skor Arena dihitung ulang di server, siswa di kelas Kalor hanya tercatat dengan kode, dan data pribadi yang dikenali disamarkan sebelum pesan dikirim ke penyedia AI.",
+    techStack: ["Next.js 16", "React 19", "TypeScript", "React Three Fiber", "MySQL", "Drizzle ORM", "Better Auth", "Tailwind CSS"],
+    category: "TEKNOLOGI PENDIDIKAN",
+    tags: ["Laboratorium Virtual", "Perubahan Konseptual", "Miskonsepsi", "Platform EdTech"],
+    status: "Sudah tayang",
+    featured: true,
+    year: 2026,
+    metrics: [
+      "4 lab virtual: Kalor, Bandul, Gerak Parabola, Millikan",
+      "29 topik, 33 materi, dan 224 soal latihan",
+      "Tes diagnostik empat tingkat, 11 butir",
+      "4 jenis instrumen guru siap cetak",
+    ],
+    figure: { value: "29", label: "topik fisika, 4 lab virtual, 224 soal latihan" },
+    demoUrl: "https://fisikaseru.com",
+    preview: "/previews/fisikaseru.webp",
+    parts: [
+      {
+        title: "Laboratorium",
+        description: "Eksperimen terbimbing tujuh tahap atau eksplorasi bebas, dengan data yang bisa diunduh sebagai CSV.",
+        url: "https://labs.fisikaseru.com",
+      },
+      {
+        title: "Materi",
+        description: "29 topik Fase E–F dalam bentuk slide 16:9, halaman A4, dan lembar latihan, plus glosarium 77 istilah.",
+        url: "https://learning.fisikaseru.com",
+      },
+      {
+        title: "Arena",
+        description: "Tantangan harian dengan papan peringkat, latihan per materi, dan ujian memakai kode dari guru.",
+        url: "https://arena.fisikaseru.com",
+      },
+      {
+        title: "Teach",
+        description: "Studio guru untuk modul ajar, LKPD, paket soal, dan rubrik, lengkap dengan kelas dan ujian.",
+        url: "https://teach.fisikaseru.com",
+      },
+    ],
+    note: "Sebagian besar materi masih ditinjau ahli dan ditandai di situsnya. Kode sumbernya belum dibuka untuk umum.",
+    color: "from-emerald-600 to-teal-700",
+  },
   {
     id: "conceptra",
     title: "Conceptra",
@@ -530,34 +585,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/farrelfz/ArenaFisikaseru",
     demoUrl: "https://farrelfz.github.io/ArenaFisikaseru/",
     preview: "/previews/arena-fisikaseru.webp",
-  },
-  {
-    id: "fisikaseru",
-    title: "FisikaSeru 3.0",
-    subtitle: "Platform Belajar Fisika Interaktif",
-    domain: "Belajar Fisika Interaktif + Konstruktivisme + Perubahan Konseptual",
-    summary:
-      "Platform belajar fisika interaktif dengan alur belajar 7 tahap, refleksi yang tidak bisa dilewati, dan simulasi waktu nyata.",
-    description:
-      "FisikaSeru 3.0 mengubah belajar fisika SMA menjadi proses mencari makna. Siswa berhadapan dengan ketidakcocokan antara dugaan dan simulasi, menguji hipotesis secara terstruktur, lalu wajib merefleksikannya sebelum masuk ke rumus.",
-    problem:
-      "Pembelajaran fisika SMA di Indonesia sering menyusut menjadi hafalan rumus. Pemahaman siswa jadi rapuh, dan miskonsepsinya muncul lagi saat soalnya berubah.",
-    approach:
-      "Dibangun sebagai aplikasi web dengan alur inkuiri konstruktivis 7 tahap. Grafis Canvas 2D dan WebGL menyesuaikan diri dengan kemampuan perangkat siswa, sedangkan kemajuan belajar disimpan dengan Zustand dan Supabase.",
-    techStack: ["Next.js 16", "Supabase", "Zustand", "React Three Fiber", "Tailwind CSS"],
-    category: "TEKNOLOGI PENDIDIKAN",
-    tags: ["Konstruktivisme", "Perubahan Konseptual", "Simulasi", "Platform EdTech"],
-    status: "Dikembangkan aktif",
-    featured: true,
-    year: 2024,
-    metrics: [
-      "Alur belajar konstruktivis 7 tahap",
-      "Refleksi siswa yang tidak bisa dilewati",
-      "Grafis WebGL menyesuaikan kemampuan perangkat",
-      "Penerima pendanaan PMW UNJ 2024",
-    ],
-    githubUrl: "https://github.com/farrelfz/fisikaseru",
-    color: "from-emerald-600 to-teal-700",
   },
   {
     id: "risenologi-jams",
@@ -743,7 +770,7 @@ export const timeline = [
   {
     year: "2024",
     type: "project",
-    title: "FisikaSeru 3.0",
+    title: "FisikaSeru",
     description:
       "Merancang laboratorium fisika virtual dengan integrasi numerik dan rendering interaktif di browser.",
     highlight: false,
@@ -762,6 +789,14 @@ export const timeline = [
     title: "Conceptra dan Kok Bisa? Analytics",
     description:
       "Membangun sistem penambangan literatur dan analitik wacana untuk riset pendidikan fisika dengan OpenAlex, NLP, dan pemodelan graf.",
+    highlight: true,
+  },
+  {
+    year: "2026",
+    type: "project",
+    title: "FisikaSeru Tayang di fisikaseru.com",
+    description:
+      "Membuka empat ruang belajar untuk umum: Materi, Laboratorium, Arena, dan Teach, dengan 4 lab virtual dan 29 topik fisika SMA.",
     highlight: true,
   },
   {

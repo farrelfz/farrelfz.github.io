@@ -59,7 +59,7 @@ const ProjectDetail = () => {
                 {project.demoUrl && (
                   <Button asChild size="sm" className="rounded-xl">
                     <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink /> Buka demo langsung
+                      <ExternalLink /> {project.status === "Sudah tayang" ? "Buka situs" : "Buka demo langsung"}
                     </a>
                   </Button>
                 )}
@@ -102,6 +102,31 @@ const ProjectDetail = () => {
                     </p>
                   </div>
                 </FadeIn>
+
+                {project.parts && (
+                  <FadeIn>
+                    <h2 className="mb-3 text-lg font-bold text-foreground">Yang bisa dibuka</h2>
+                    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {project.parts.map((part) => (
+                        <li key={part.url}>
+                          <a
+                            href={part.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex h-full flex-col gap-1.5 rounded-2xl border bg-card p-5 transition-colors hover:border-accent/40"
+                          >
+                            <span className="flex items-center justify-between gap-2 text-sm font-bold text-foreground">
+                              {part.title}
+                              <ExternalLink size={14} aria-hidden="true" />
+                            </span>
+                            <span className="text-xs leading-relaxed text-muted-foreground">{part.description}</span>
+                            <span className="mt-auto pt-1 font-mono text-xs text-accent-text">{part.url.replace("https://", "")}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </FadeIn>
+                )}
 
                 {/* 02 Problem */}
                 <FadeIn delay={0.1}>

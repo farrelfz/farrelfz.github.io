@@ -113,7 +113,7 @@ const ResearchPage = () => {
                     <li><strong className="text-foreground">Conceptra:</strong> Knowledge Graph Miskonsepsi Fisika (17.755 artikel + audit OpenAlex)</li>
                     <li><strong className="text-foreground">PHYSION / PERC Engine:</strong> Asisten riset RAG dari korpus OpenAlex dengan DOI sumber</li>
                     <li><strong className="text-foreground">Kok Bisa? Analytics:</strong> Analisis wacana publik sains (202.429 komentar + IndoBERT)</li>
-                    <li><strong className="text-foreground">FisikaSeru 3.0:</strong> Ekosistem belajar fisika interaktif berbasis perubahan konseptual</li>
+                    <li><strong className="text-foreground">FisikaSeru:</strong> Laboratorium dan platform belajar fisika SMA di fisikaseru.com</li>
                     <li><strong className="text-foreground">Risenologi JAMS:</strong> Otomasi komunikasi editorial jurnal dengan persetujuan manusia</li>
                   </ul>
                 </div>

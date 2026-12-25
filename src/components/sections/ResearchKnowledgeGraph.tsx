@@ -146,12 +146,26 @@ const INITIAL_NODES: Node[] = [
     link: "https://github.com/farrelfz/Risenologi-JAMS",
   },
   {
+    id: "fisikaseru",
+    label: "FisikaSeru",
+    category: "Platform",
+    color: "#0d9488",
+    radius: 18,
+    x: 150,
+    y: -200,
+    vx: 0,
+    vy: 0,
+    description: "Laboratorium dan platform belajar fisika SMA dengan diagnosis miskonsepsi, arena, dan studio instrumen guru.",
+    metric: "4 lab, 29 topik",
+    link: "https://fisikaseru.com",
+  },
+  {
     id: "arena",
     label: "ArenaFisikaSeru",
     category: "Platform",
     color: "#0891b2",
     radius: 16,
-    x: 60,
+    x: 20,
     y: -190,
     vx: 0,
     vy: 0,
@@ -173,6 +187,8 @@ const EDGES: Edge[] = [
   { source: "ai", target: "indobert" },
   { source: "conceptra", target: "physion" },
   { source: "edtech", target: "arena" },
+  { source: "edtech", target: "fisikaseru" },
+  { source: "per", target: "fisikaseru" },
 ];
 
 const getScale = (width: number, height: number) => {
@@ -555,7 +571,7 @@ export function ResearchKnowledgeGraph() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-bold bg-primary text-primary-foreground shadow-md hover:shadow-lg transition-all"
                   >
-                    <span>Jelajahi Kode &amp; Data Riset</span>
+                    <span>Buka proyek</span>
                     <ExternalLink size={14} />
                   </a>
                 )}

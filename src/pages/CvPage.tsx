@@ -134,7 +134,7 @@ const CvPage = () => {
                   rel="noopener noreferrer"
                   className="underline underline-offset-4 hover:text-foreground"
                 >
-                  Demo: {project.demoUrl}
+                  {project.status === "Sudah tayang" ? "Situs" : "Demo"}: {project.demoUrl}
                 </a>
               )}
               {project.githubUrl && (

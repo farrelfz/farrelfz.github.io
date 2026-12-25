@@ -11,6 +11,7 @@ import type { Project } from "@/data/portfolio";
  *  project lifecycle stage), so raw palette classes are used deliberately. */
 const STATUS_STYLES: Record<string, string> = {
   "Dikembangkan aktif": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
+  "Sudah tayang": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
   Purwarupa:
     "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
   Selesai: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
@@ -106,7 +107,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 <Button asChild size="sm" className="h-11 rounded-xl">
                   <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
                     <ExternalLink />
-                    Buka demo
+                    {project.status === "Sudah tayang" ? "Buka situs" : "Buka demo"}
                   </a>
                 </Button>
               )}
