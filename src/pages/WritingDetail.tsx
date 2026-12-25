@@ -1,7 +1,4 @@
-import { useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { useParams, Link, Navigate } from "react-router-dom";
 import { writings } from "@/data/portfolio";
 import { FadeIn } from "@/components/ui/AnimationPrimitives";
 import { ArrowLeft, Clock, CalendarDays } from "lucide-react";
@@ -18,11 +15,11 @@ const articlesContent: Record<string, { paragraphs: string[]; quote?: string; he
     quote: "Pemahaman sejati lahir saat siswa menghubungkan model mental dalam pikirannya dengan fenomena empiris, bukan dari manipulasi simbol matematika tanpa jangkar konseptual."
   },
   "prinsip-epistemik-ai-riset": {
-    headings: ["Bahaya Halusinasi dan Otomasi Buta", "Arsitektur Lima Lapis Epistemik", "Prinsip Human-in-the-Control"],
+    headings: ["Bahaya Halusinasi dan Otomasi Buta", "Jawaban yang Menunjuk Sumbernya", "Prinsip Human-in-the-Control"],
     paragraphs: [
       "Kemunculan model bahasa besar (LLM) telah memicu gelombang penggunaan AI generatif dalam penulisan dan riset akademis. Namun dalam riset pendidikan sains, bahaya terbesar bukanlah kekurangan informasi, melainkan munculnya sintesis yang terdengar meyakinkan namun secara metodologis cacat atau bahkan halusinasi data.",
-      "Untuk menjaga integritas ilmiah, sistem AI untuk riset seperti PHYSION dirancang dengan pendekatan bertingkat (epistemic retrieval). Model tidak diizinkan menyimpulkan klaim tanpa melacak kutipan langsung hingga ke tingkat struktur IMRAD (Introduction, Methods, Results, and Discussion) dari dokumen sumber.",
-      "AI seharusnya bertindak sebagai pembantu kognitif yang memetakan variasi argumen, menghitung trust score metodologis, dan menyajikan bukti terkalibrasi kepada peneliti, sementara keputusan inferensial akhir tetap berada sepenuhnya di tangan akal manusia (human-in-control)."
+      "Untuk menjaga integritas ilmiah, sistem AI untuk riset seperti PHYSION dirancang untuk mengambil artikel yang relevan dari korpus terlebih dahulu, baru menyusun jawaban terstruktur. Jawaban menunjuk DOI artikel asalnya, sehingga pembaca bisa memeriksa sendiri sumbernya.",
+      "AI seharusnya bertindak sebagai pembantu kognitif yang memetakan variasi argumen dan menyajikan bukti beserta sumbernya kepada peneliti, sementara keputusan inferensial akhir tetap berada sepenuhnya di tangan akal manusia (human-in-control)."
     ],
     quote: "Kecerdasan buatan dalam riset sains harus dirancang untuk memperjelas rantai penalaran dan integritas bukti, bukan untuk mengambil jalan pintas pemikiran kritis."
   },
@@ -48,16 +45,7 @@ const articlesContent: Record<string, { paragraphs: string[]; quote?: string; he
 
 const WritingDetail = () => {
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
   const article = writings.find((a) => a.slug === slug);
-
-  useEffect(() => {
-    if (article) {
-      document.title = `${article.title} — Muhamad Farrel Dava Fauzan`;
-    } else {
-      navigate("/writing");
-    }
-  }, [article, navigate]);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -66,7 +54,7 @@ const WritingDetail = () => {
     restDelta: 0.001,
   });
 
-  if (!article) return null;
+  if (!article) return <Navigate to="/writing" replace />;
 
   const content = articlesContent[article.slug] || {
     paragraphs: [article.excerpt],
@@ -74,14 +62,12 @@ const WritingDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
       {/* Top Reading Progress Bar */}
       <m.div
-        className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent via-[hsl(217_91%_60%)] to-[hsl(263_70%_60%)] origin-left z-[60] pointer-events-none"
+        className="no-print fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent via-[hsl(217_91%_60%)] to-[hsl(263_70%_60%)] origin-left z-[60] pointer-events-none"
         style={{ scaleX }}
       />
-      <Navbar />
-      <main>
         <article className="pt-32 pb-20">
           <div className="container-narrow">
             <FadeIn>
@@ -142,9 +128,7 @@ const WritingDetail = () => {
             </FadeIn>
           </div>
         </article>
-      </main>
-      <Footer />
-    </div>
+    </>
   );
 };
 

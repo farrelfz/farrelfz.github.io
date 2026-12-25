@@ -17,7 +17,7 @@ export function FloatingSocials() {
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 1.2, duration: 0.5 }}
-      className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-1.5"
+      className="no-print fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-1.5"
     >
       <div className="w-px h-10 bg-gradient-to-b from-transparent to-border mb-1" />
       {socialItems.map(({ icon: Icon, href, label, color }) => (

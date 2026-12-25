@@ -60,48 +60,43 @@ export function CommandPalette({ open: controlledOpen, onOpenChange: controlledO
     callback();
   };
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(profile.email);
-    toast.success("Email disalin ke clipboard!", {
-      description: profile.email,
-    });
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      toast.success("Email disalin ke clipboard!", {
+        description: profile.email,
+      });
+    } catch {
+      toast.error("Gagal menyalin email.");
+    }
   };
 
   return (
     <CommandDialog open={isOpen} onOpenChange={setIsOpen}>
-      <CommandInput placeholder="Cari riset, proyek, artikel, atau ketik perintah... (ESC to close)" />
+      <CommandInput placeholder="Cari proyek, tulisan, atau perintah…" />
       <CommandList className="max-h-[380px]">
         <CommandEmpty>Tidak ditemukan hasil.</CommandEmpty>
 
         {/* Quick Actions */}
         <CommandGroup heading="Aksi Cepat">
-          <CommandItem
-            onSelect={() =>
-              handleSelect(() => {
-                const el = document.getElementById("physics-playground");
-                if (el) {
-                  el.scrollIntoView({ behavior: "smooth" });
-                } else {
-                  navigate("/#physics-playground");
-                }
-              })
-            }
-          >
-            <Zap className="mr-2 h-4 w-4 text-amber-500" />
-            <span>Launch Physics Simulator Playground</span>
-            <span className="ml-auto text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 border border-amber-500/20">
-              Interactive
-            </span>
+          <CommandItem onSelect={() => handleSelect(() => navigate("/laboratory#physics-playground"))}>
+            <Zap className="mr-2 size-4 text-muted-foreground" />
+            <span>Buka lab proyektil</span>
           </CommandItem>
 
-          <CommandItem onSelect={() => handleSelect(toggleTheme)}>
-            <Sparkles className="mr-2 h-4 w-4 text-amber-400" />
+          <CommandItem onSelect={() => handleSelect(() => navigate("/laboratory#chaos-lab"))}>
+            <FlaskConical className="mr-2 size-4 text-muted-foreground" />
+            <span>Lab bandul ganda</span>
+          </CommandItem>
+
+          <CommandItem onSelect={() => handleSelect(() => toggleTheme())}>
+            <Sparkles className="mr-2 size-4 text-muted-foreground" />
             <span>Ganti Tema ({isDark ? "Aktifkan Mode Terang" : "Aktifkan Mode Gelap"})</span>
             <span className="ml-auto text-xs text-muted-foreground font-mono">{isDark ? "Light" : "Dark"}</span>
           </CommandItem>
 
-          <CommandItem onSelect={() => handleSelect(copyEmail)}>
-            <Copy className="mr-2 h-4 w-4 text-cyan-500" />
+          <CommandItem onSelect={() => handleSelect(() => { void copyEmail(); })}>
+            <Copy className="mr-2 size-4 text-muted-foreground" />
             <span>Salin Alamat Email</span>
             <span className="ml-auto text-xs text-muted-foreground">{profile.email}</span>
           </CommandItem>
@@ -109,25 +104,25 @@ export function CommandPalette({ open: controlledOpen, onOpenChange: controlledO
           <CommandItem
             onSelect={() =>
               handleSelect(() => {
-                window.open(profile.socials.whatsapp, "_blank");
+                window.open(profile.socials.whatsapp, "_blank", "noopener,noreferrer");
               })
             }
           >
-            <MessageCircle className="mr-2 h-4 w-4 text-emerald-500" />
+            <MessageCircle className="mr-2 size-4 text-muted-foreground" />
             <span>Kirim Pesan WhatsApp Langsung</span>
-            <ExternalLink className="ml-auto h-3 w-3 text-muted-foreground" />
+            <ExternalLink className="ml-auto size-3 text-muted-foreground" />
           </CommandItem>
 
           <CommandItem
             onSelect={() =>
               handleSelect(() => {
-                window.open(profile.socials.github, "_blank");
+                window.open(profile.socials.github, "_blank", "noopener,noreferrer");
               })
             }
           >
-            <Github className="mr-2 h-4 w-4 text-foreground" />
+            <Github className="mr-2 size-4 text-muted-foreground" />
             <span>Buka Profil GitHub</span>
-            <ExternalLink className="ml-auto h-3 w-3 text-muted-foreground" />
+            <ExternalLink className="ml-auto size-3 text-muted-foreground" />
           </CommandItem>
         </CommandGroup>
 
@@ -144,7 +139,7 @@ export function CommandPalette({ open: controlledOpen, onOpenChange: controlledO
                 })
               }
             >
-              <FlaskConical className="mr-2 h-4 w-4 text-blue-500" />
+              <FlaskConical className="mr-2 size-4 text-muted-foreground" />
               <span>{project.title}</span>
               <span className="ml-auto text-xs text-muted-foreground font-mono">
                 {project.category}
@@ -166,7 +161,7 @@ export function CommandPalette({ open: controlledOpen, onOpenChange: controlledO
                 })
               }
             >
-              <FileText className="mr-2 h-4 w-4 text-purple-500" />
+              <FileText className="mr-2 size-4 text-muted-foreground" />
               <span className="truncate">{writing.title}</span>
               <span className="ml-auto text-xs text-muted-foreground whitespace-nowrap pl-2">
                 {writing.readingTime}
@@ -180,31 +175,43 @@ export function CommandPalette({ open: controlledOpen, onOpenChange: controlledO
         {/* Navigation Pages */}
         <CommandGroup heading="Navigasi Halaman">
           <CommandItem onSelect={() => handleSelect(() => navigate("/"))}>
-            <Home className="mr-2 h-4 w-4" />
+            <Home className="mr-2 size-4 text-muted-foreground" />
             <span>Beranda</span>
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/research"))}>
-            <BookOpen className="mr-2 h-4 w-4" />
+            <BookOpen className="mr-2 size-4 text-muted-foreground" />
             <span>Pilar Riset (Research Architecture)</span>
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/projects"))}>
-            <Code2 className="mr-2 h-4 w-4" />
+            <Code2 className="mr-2 size-4 text-muted-foreground" />
             <span>Semua Proyek & Eksplorasi</span>
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/laboratory"))}>
-            <FlaskConical className="mr-2 h-4 w-4" />
-            <span>Virtual Laboratories</span>
+            <FlaskConical className="mr-2 size-4 text-muted-foreground" />
+            <span>Lab</span>
+          </CommandItem>
+          <CommandItem onSelect={() => handleSelect(() => navigate("/teaching"))}>
+            <BookOpen className="mr-2 size-4 text-muted-foreground" />
+            <span>Teaching</span>
+          </CommandItem>
+          <CommandItem onSelect={() => handleSelect(() => navigate("/publications"))}>
+            <FileText className="mr-2 size-4 text-muted-foreground" />
+            <span>Selected Works</span>
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/experience"))}>
-            <GraduationCap className="mr-2 h-4 w-4" />
+            <GraduationCap className="mr-2 size-4 text-muted-foreground" />
             <span>Pengalaman & Jejak Karier</span>
           </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/timeline"))}>
-            <Clock className="mr-2 h-4 w-4" />
+            <Clock className="mr-2 size-4 text-muted-foreground" />
             <span>Milestones & Timeline</span>
           </CommandItem>
+          <CommandItem onSelect={() => handleSelect(() => navigate("/cv"))}>
+            <FileText className="mr-2 size-4 text-muted-foreground" />
+            <span>CV</span>
+          </CommandItem>
           <CommandItem onSelect={() => handleSelect(() => navigate("/contact"))}>
-            <Mail className="mr-2 h-4 w-4" />
+            <Mail className="mr-2 size-4 text-muted-foreground" />
             <span>Hubungi Farrel</span>
           </CommandItem>
         </CommandGroup>

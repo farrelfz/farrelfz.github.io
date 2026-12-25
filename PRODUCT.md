@@ -32,16 +32,20 @@ reachable, and contacts him.
 
 ## Positioning
 
-The portfolio is built as a demonstration, not a description: it runs a real
-numerical physics simulation and a force-directed research knowledge graph, and
-it publishes a citation generator (APA/BibTeX/IEEE). A neighbouring portfolio
-could copy the layout but not the working physics engine or the domain-native
-citation affordance — those come from the person's own research subject.
+The portfolio is built as a demonstration, not a description: its hero is a
+Predict–Observe–Explain stage (`PredictStage`) where visitors sketch a
+trajectory and test misconceptions against a live RK4 physics engine
+(`src/lib/physics.ts`), its laboratory runs projectile and double-pendulum
+simulations, its research view hosts a force-directed knowledge graph, and
+it publishes a citation generator (APA/BibTeX/IEEE) plus a print-ready `/cv`
+route. A neighbouring portfolio could copy the layout but not the working physics
+engine or the domain-native citation affordance — those come from the person's
+own research subject.
 
 ## Operating Context
 
 - Evaluated in a browser, often in short sessions, on both desktop and mobile.
-- Deployed to GitHub Pages (static, no server runtime).
+- Deployed to GitHub Pages (static, no server runtime; each route gets its own pre-rendered HTML shell, meta tags, and canonical URL from `src/data/seo.ts`, plus generated `404.html` and `sitemap.xml`).
 - Content is authored in `src/data/portfolio.ts`; there is no CMS.
 - Recruiters arrive with a CV/position in hand and expect the site to corroborate it.
 
@@ -52,9 +56,10 @@ citation affordance — those come from the person's own research subject.
 - No fabricated publications, DOIs, or venues. Pre-peer-review status is disclosed
   rather than implied away. Designed-but-unbuilt projects carry an explicit `note`.
 - Metrics are specific and checkable (e.g. 1,002 misconception variants across
-  17,755 articles; IndoBERT 97.73% on 202,429 comments).
+  17,755 articles; IndoBERT Macro F1 97,40% on 202,429 comments).
 - The contact form is `mailto:`-only; there is no backend endpoint.
-- All 13 routes are lazy-loaded.
+- All routes are lazy-loaded under a shared `Layout` shell and statically emitted
+  with per-route metadata via `src/data/seo.ts`.
 
 ## Brand Commitments
 
@@ -64,10 +69,13 @@ restrained motion, editorial serif for pull-quotes.
 
 ## Evidence on Hand
 
-- Working projectile-motion engine (`PhysicsPlayground`, Euler–Cromer + drag).
+- Pure, unit-tested RK4 physics engine (`src/lib/physics.ts` + `src/lib/physics.test.ts`)
+  powering the POE hero (`PredictStage`), projectile lab (`PhysicsPlayground`), and
+  double-pendulum lab (`ChaosLab`).
 - Force-directed research knowledge graph (`ResearchKnowledgeGraph`).
 - Citation generator (`CiteModal`): APA, BibTeX, IEEE.
-- Real repository links per project (`githubUrl`); Conceptra/PHYSION metrics.
+- Print-ready CV page (`/cv`, `CvPage`).
+- Real repository links per project (`githubUrl`); Conceptra/PHYSION/Kok Bisa? metrics.
 - Absent, must not be fabricated: peer-reviewed publication list, DOIs, venue names.
 
 ## Product Principles

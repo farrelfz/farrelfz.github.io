@@ -130,7 +130,7 @@
   --color-quantum: hsl(var(--quantum));
   --color-quantum-foreground: hsl(var(--quantum-foreground));
 
-  --font-sans: "Inter", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
   --font-display: "Playfair Display", Georgia, serif;
 
@@ -194,7 +194,7 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: "Inter", "Space Grotesk", system-ui, sans-serif;
+    font-family: "Inter", system-ui, sans-serif;
     font-weight: 400;
     font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
@@ -223,6 +223,8 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  section[id] { scroll-margin-top: 5rem; }
 }
 
 /* ================================================================
@@ -232,7 +234,7 @@
 
 @utility font-display { font-family: "Playfair Display", Georgia, serif; }
 @utility font-mono { font-family: "JetBrains Mono", "Fira Code", monospace; }
-@utility font-sans { font-family: "Inter", "Space Grotesk", system-ui, sans-serif; }
+@utility font-sans { font-family: "Inter", system-ui, sans-serif; }
 
 @utility glass {
   backdrop-filter: blur(16px);
@@ -401,7 +403,7 @@
 }
 
 @utility h-display {
-  font-family: "Inter", "Space Grotesk", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 900;
   letter-spacing: -0.035em;
   line-height: 1.04;
@@ -450,4 +452,32 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Pergantian tema: tampilan baru menyebar dari tombol yang ditekan. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y)); }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root,
+  .dark {
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+    --card: 0 0% 100%;
+    --muted-foreground: 220 9% 30%;
+    --border: 220 13% 82%;
+    --accent-text: 180 70% 24%;
+  }
+  .no-print { display: none !important; }
 }

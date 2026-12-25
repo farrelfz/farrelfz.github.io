@@ -1,52 +1,63 @@
-import { useEffect } from "react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { projects } from "@/data/portfolio";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/AnimationPrimitives";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { projects, publications } from "@/data/portfolio";
+import { StaggerContainer, StaggerItem } from "@/components/ui/AnimationPrimitives";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Github, Layers, AlertCircle, Quote, Microscope } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useState } from "react";
-import { CiteModal, type CitationItem } from "@/components/ui/CiteModal";
+import { ExternalLink, Github, Layers, Quote } from "lucide-react";
+import { CiteModal } from "@/components/ui/CiteModal";
+import type { CitationItem } from "@/lib/cite";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 const PublicationsPage = () => {
   const [selectedCitation, setSelectedCitation] = useState<CitationItem | null>(null);
 
-  useEffect(() => {
-    document.title = "Research & Selected Works — Muhamad Farrel Dava Fauzan";
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
-        <PageHeader
-          className="pt-32 pb-16 bg-hero-light relative overflow-hidden"
-          gridClass="absolute inset-0 bg-grid opacity-30 dark:opacity-15 pointer-events-none"
-          labelClass="label-research"
-          labelIcon={Microscope}
-          labelIconAriaHidden
-          label="Academic & Research Output"
-          titleClass="h-display text-4xl sm:text-5xl lg:text-6xl text-foreground mb-5 leading-tight"
-          title={<>Research & <span className="text-accent-text">Selected Works</span></>}
-          leadClass="text-base text-muted-foreground max-w-2xl leading-relaxed"
-          lead="Kompilasi sistem riset komputasional, pipeline analisis wacana sains, dan repositori pengetahuan pendidikan fisika."
-        />
+    <>
+      <PageHeader
+        title="Research & Selected Works"
+        lead="Artikel terbit, sistem riset komputasional, pipeline analisis wacana sains, dan repositori pengetahuan pendidikan fisika."
+      />
 
         <section className="section-padding">
           <div className="container-max">
-            {/* Academic Integrity Notice */}
-            <FadeIn>
-              <div className="flex items-start gap-3.5 p-5 rounded-2xl border bg-card/60 text-xs text-muted-foreground mb-10">
-                <AlertCircle size={18} className="text-accent-text flex-shrink-0 mt-0.5" />
-                <div className="leading-relaxed">
-                  <strong className="text-foreground font-semibold">Catatan Integritas Akademik:</strong> Publikasi artikel jurnal dan prosiding konferensi saat ini sedang dalam proses penyusunan manuskrip dan penelaahan sejawat (peer-review). Seluruh karya komputasional, dataset, dan arsitektur di bawah ini dapat diverifikasi langsung melalui repositori kode sumber terbuka di GitHub.
-                </div>
-              </div>
-            </FadeIn>
+            <h2 className="h-display mb-6 text-3xl text-foreground">Publikasi ilmiah</h2>
+            <ul className="mb-16 border-t">
+              {publications.map((pub) => (
+                <li key={pub.id} className="flex flex-col gap-3 border-b py-6">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="outline">{pub.type}</Badge>
+                    <span className="font-mono text-sm tabular-nums text-muted-foreground">{pub.year}</span>
+                  </div>
+                  <h3 className="max-w-4xl text-lg font-bold leading-snug text-foreground sm:text-xl">{pub.title}</h3>
+                  <p className="text-sm text-muted-foreground">{pub.authors.join(", ")}</p>
+                  <p className="text-sm text-muted-foreground">
+                    <em>{pub.article.container}</em>, vol. {pub.article.volume}
+                    {pub.article.issue && `, no. ${pub.article.issue}`}, hlm. {pub.article.pages.replace("-", "–")}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button asChild variant="outline" className="h-11 rounded-xl hover:bg-muted hover:text-foreground">
+                      <a href={pub.url} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink /> Baca artikel
+                      </a>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => setSelectedCitation(pub)}
+                      className="h-11 rounded-xl hover:bg-muted hover:text-foreground"
+                    >
+                      <Quote /> Sitasi
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <h2 className="h-display text-3xl text-foreground">Karya komputasional</h2>
+            <p className="mb-6 mt-2 text-sm text-muted-foreground">
+              Kode sumber tiap karya bisa diperiksa langsung di GitHub.
+            </p>
 
             <StaggerContainer className="flex flex-col gap-6">
               {projects.map((item) => (
@@ -64,9 +75,9 @@ const PublicationsPage = () => {
                       </Badge>
                     </div>
 
-                    <h2 className="text-xl font-bold text-foreground mb-1 leading-snug">
+                    <h3 className="text-xl font-bold text-foreground mb-1 leading-snug">
                       {item.title}
-                    </h2>
+                    </h3>
                     <p className="text-xs font-medium text-accent-text mb-3">
                       {item.subtitle}
                     </p>
@@ -96,7 +107,7 @@ const PublicationsPage = () => {
                       <div className="flex items-center gap-3">
                         <Link
                           to={`/projects/${item.id}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground hover:text-accent"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground hover:text-accent-text"
                         >
                           <Layers size={13} /> Arsitektur Sistem
                         </Link>
@@ -145,9 +156,7 @@ const PublicationsPage = () => {
           onOpenChange={(open) => !open && setSelectedCitation(null)}
           citation={selectedCitation}
         />
-      </main>
-      <Footer />
-    </div>
+    </>
   );
 };
 

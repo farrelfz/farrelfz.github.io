@@ -1,5 +1,7 @@
 import { m } from "framer-motion";
 
+// Isi tidak pernah dimulai dari transparan: bila animasi terlambat jalan (HP lambat,
+// gulir cepat), pengunjung tetap melihat isinya.
 interface FadeInProps {
   children: React.ReactNode;
   delay?: number;
@@ -26,8 +28,8 @@ export function FadeIn({
 
   return (
     <m.div
-      initial={{ opacity: 0, x, y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ x, y }}
+      whileInView={{ x: 0, y: 0 }}
       viewport={{ once, margin: "-40px" }}
       transition={{
         duration: 0.65,
@@ -69,8 +71,8 @@ export function StaggerItem({ children, className = "" }: { children: React.Reac
     <m.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+        hidden: { y: 20 },
+        visible: { y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
       }}
     >
       {children}

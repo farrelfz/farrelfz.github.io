@@ -10,25 +10,28 @@ Researcher & EdTech Developer). **MVP: a polished personal portfolio site.**
 - shadcn/ui (base **radix**, style `default`), icons **lucide-react**, framer-motion, react-router-dom **v7**
 - Package manager: **npm** (no bun.lockb). Import alias: `@/ → src/`
 - Deploy: GitHub Pages (`.github/workflows/deploy.yml`)
-- Routes are **lazy** (`React.lazy` + `Suspense` in `App.tsx`) — new pages must use the same pattern.
+- Routes are **lazy** (`React.lazy` in `App.tsx`, with `Suspense` and shared chrome inside `Layout.tsx`) — new pages must use the same pattern and be registered in `src/data/seo.ts`.
 
 ## Layout
 
 ```
 src/
 ├── components/ui/        # shadcn kit + custom overlays (DO NOT hand-edit kit unless fixing a bug)
-├── components/sections/  # page sections (Hero, About, Teaching, PhysicsPlayground, …)
-├── components/layout/    # Navbar (Sheet mobile nav), Footer, FloatingSocials
-├── pages/                # one file per route (see App.tsx)
+├── components/sections/  # page sections (Hero + PredictStage, About, Teaching, PhysicsPlayground, ChaosLab)
+├── components/layout/    # Layout (shared shell, meta & scroll/hash), Navbar (Sheet mobile nav), Footer, FloatingSocials, PageHeader
+├── pages/                # one file per route (see App.tsx; includes CvPage at /cv)
 ├── data/portfolio.ts     # ALL content lives here (typed: Project, SecondaryProject)
-└── hooks/useTheme.ts     # light/dark via `.dark` class on <html>, localStorage key `farrel_theme`
+├── data/seo.ts           # single source for route title/description/canonical/sitemap
+├── lib/physics.ts        # pure RK4 physics engine + path diagnosis (tested in physics.test.ts)
+├── lib/stage.ts          # fixed navy simulation board palette & canvas helpers
+└── hooks/useTheme.ts     # light/dark via `.dark` class on <html> (useSyncExternalStore), localStorage key `farrel_theme`
 ```
 
 ## Installed shadcn components
 
 `avatar badge button card command dialog input label separator sheet sonner
-textarea tooltip` (+ custom: AnimationPrimitives, ParticleCanvas, ThemeToggle,
-CommandPalette, QuickCVModal, CiteModal).
+textarea tooltip` (+ custom: AnimationPrimitives, ThemeToggle,
+CommandPalette, CiteModal).
 
 If you need another component: `npx shadcn@latest add <name>` (never copy raw
 files from GitHub). After adding, verify imports and icon library.
@@ -53,26 +56,28 @@ files from GitHub). After adding, verify imports and icon library.
 9. No manual `z-*` on overlay components; Sheet/Dialog manage stacking.
 10. Toasts → `sonner` (`toast(...)`). There is no Radix toast anymore.
 11. Edit `src/index.css` for theme vars — never create new global CSS files. Theme is **CSS-first (Tailwind v4)**: semantic colors live as CSS vars in `:root`/`.dark`, mapped to Tailwind utility namespaces via the `@theme inline` block in the same file. There is **no `tailwind.config.ts`**. Google Fonts are loaded via `<link>` tags in `index.html` (preload + non-blocking); never add a CSS `@import` for fonts.
-12. Animations: keep framer-motion behavior intact; don't redesign during refactors.
+12. Animations: keep framer-motion behavior intact during refactors; animations
+    may be redesigned when the task is a design change.
+13. New routes must be registered in `src/data/seo.ts` (in addition to `App.tsx`)
+    so static HTML generation, per-route meta/canonical tags, and `sitemap.xml`
+    stay complete.
 
 ### Intentional deviations (do NOT "fix" these)
 
 - **Categorical color maps** keyed by data: project status colors
-  (`FeaturedProjects.tsx` `statusBadgeStyles`), timeline category gradients
-  (`TimelineSection.tsx` config map), research-interest card colors, rotating
-  hero headline word hues, amber "Evidence & Metrics" accent.
-- **Simulation/canvas colors** in `PhysicsPlayground` and `ResearchKnowledgeGraph`
-  (canvas `ctx.*` strings cannot use CSS variables).
-- **Photo-overlay text** in `Hero.tsx` uses fixed light colors on dark gradients
-  (semantic `text-primary` would be unreadable there).
+  (`ProjectCard.tsx` `STATUS_STYLES`), timeline category gradients
+  (`TimelineSection.tsx` config map), research-interest card colors, amber "Evidence & Metrics" accent.
+- **Simulation/canvas colors** in `PredictStage`, `PhysicsPlayground`, `ChaosLab`,
+  and `ResearchKnowledgeGraph` — including the fixed navy simulation board palette
+  in `src/lib/stage.ts` (canvas `ctx.*` strings cannot use CSS variables).
+- **Simulation canvas text** in `PredictStage.tsx` uses fixed light colors
+  on the navy board (semantic `text-primary` would be unreadable there).
 - Social brand hover colors in `FloatingSocials` / `Contact`.
 
 ## Verification (run all before handing over)
 
 ```bash
-npx tsc -p tsconfig.app.json --noEmit   # vite build does NOT typecheck
-npm run build
-npm run lint
+npm run check   # typecheck + lint + test (node --test src/lib/*.test.ts) + build
 ```
 
 ## Content edits

@@ -46,7 +46,7 @@ export function ArticleCard({ article, headingLevel = "h3" }: ArticleCardProps) 
           <span className="text-xs text-muted-foreground">{article.date}</span>
           <Link
             to={`/writing/${article.slug}`}
-            className="group/link flex items-center gap-1.5 text-xs font-bold text-foreground transition-colors hover:text-accent"
+            className="group/link flex items-center gap-1.5 text-xs font-bold text-foreground transition-colors hover:text-accent-text"
           >
             <PenLine size={13} aria-hidden="true" />
             Read Article

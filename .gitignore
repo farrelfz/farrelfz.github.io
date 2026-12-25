@@ -28,3 +28,6 @@ dist-ssr
 # source. PRODUCT.md / DESIGN.md at the repo root ARE committed.
 .impeccable/
 
+
+# Aider local session history and tag cache
+.aider*

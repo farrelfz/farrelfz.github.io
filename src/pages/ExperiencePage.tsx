@@ -1,34 +1,16 @@
-import { useEffect } from "react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { experiences, achievements } from "@/data/portfolio";
 import { FadeIn } from "@/components/ui/AnimationPrimitives";
 import { getIcon } from "@/lib/icons";
-import { CheckCircle, GraduationCap } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 const ExperiencePage = () => {
-  useEffect(() => {
-    document.title = "Experience & Achievements — Muhamad Farrel Dava Fauzan";
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
-        {/* Hero */}
-        <PageHeader
-          className="pt-32 pb-16 bg-hero-light relative overflow-hidden"
-          gridClass="absolute inset-0 bg-grid opacity-30 dark:opacity-15 pointer-events-none"
-          labelClass="label-science"
-          labelIcon={GraduationCap}
-          label="Academic & Educational Roles"
-          titleClass="h-display text-4xl sm:text-5xl lg:text-6xl text-foreground mb-5 leading-tight"
-          title={<>Professional Experience & <br />
-            <span className="text-accent-text">Selected Achievements</span></>}
-          leadClass="text-base text-muted-foreground max-w-2xl leading-relaxed"
-          lead="Peran nyata dalam memfasilitasi riset siswa (KIR/OPSI), pengajaran fisika terintegrasi STEM di sekolah menengah, dan kepemimpinan komunikasi ilmiah mahasiswa."
-        />
+    <>
+      <PageHeader
+        title="Professional Experience & Selected Achievements"
+        lead="Peran nyata dalam memfasilitasi riset siswa (KIR/OPSI), pengajaran fisika terintegrasi STEM di sekolah menengah, dan kepemimpinan komunikasi ilmiah mahasiswa."
+      />
 
         {/* Section 4: Professional Experience */}
         <section className="section-padding border-t">
@@ -102,7 +84,7 @@ const ExperiencePage = () => {
                   Selected Achievements
                 </h2>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Pengakuan dan pendanaan kompetisi ilmiah tingkat nasional maupun universitas.
+                  Pengakuan dan pendanaan kompetisi ilmiah tingkat internasional, nasional, maupun universitas.
                 </p>
               </div>
 
@@ -131,9 +113,7 @@ const ExperiencePage = () => {
             </div>
           </div>
         </section>
-      </main>
-      <Footer />
-    </div>
+    </>
   );
 };
 

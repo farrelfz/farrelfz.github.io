@@ -1,774 +1,582 @@
-import { useState, useRef, useEffect, useCallback } from "react";
-import { m } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 import { FadeIn } from "@/components/ui/AnimationPrimitives";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getIcon } from "@/lib/icons";
-import { Play, Pause, RotateCcw, Sparkles, Gauge, Compass, Scale, Globe2, Wind, Eye, Lightbulb } from "lucide-react";
+import { maxHeight, sampleAt, simulateLaunch, type Sample } from "@/lib/physics";
+import { STAGE, fitCanvas, prefersReducedMotion, tracePath } from "@/lib/stage";
+import { Compass, Download, Eye, Gauge, Globe2, Lightbulb, Link2, Pause, Play, RotateCcw, Scale, Trash2, Wind } from "lucide-react";
 
-interface Environment {
-  name: string;
-  g: number;
-  color: string;
-  icon: string;
+const ENVIRONMENTS = {
+  earth: { name: "Bumi", g: 9.8, icon: "globe" },
+  moon: { name: "Bulan", g: 1.62, icon: "moon" },
+  mars: { name: "Mars", g: 3.71, icon: "circledot" },
+  jupiter: { name: "Jupiter", g: 24.79, icon: "orbit" },
+} as const;
+
+type EnvKey = keyof typeof ENVIRONMENTS;
+const COMPARE_MAX = 4;
+
+function readParams(q: URLSearchParams) {
+  const num = (k: string, d: number, lo: number, hi: number) => {
+    const raw = q.get(k);
+    if (raw === null || raw.trim() === "") return d;
+    const v = Number(raw);
+    return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d;
+  };
+  const env = q.get("env") ?? "earth";
+  return {
+    speed: num("v", 30, 10, 60),
+    angle: num("a", 45, 15, 85),
+    mass: num("m", 5, 1, 20),
+    env: (Object.hasOwn(ENVIRONMENTS, env) ? env : "earth") as EnvKey,
+    drag: q.get("drag") === "1",
+  };
 }
 
-const ENVIRONMENTS: Record<string, Environment> = {
-  earth: { name: "Bumi", g: 9.8, color: "text-blue-500", icon: "globe" },
-  moon: { name: "Bulan", g: 1.62, color: "text-slate-400", icon: "moon" },
-  mars: { name: "Mars", g: 3.71, color: "text-amber-500", icon: "circledot" },
-  jupiter: { name: "Jupiter", g: 24.79, color: "text-orange-600", icon: "orbit" },
-};
+function niceStep(rawMeters: number) {
+  const candidates = [2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
+  return candidates.find((c) => c >= rawMeters) ?? 1000;
+}
+
+function drawArrow(
+  ctx: CanvasRenderingContext2D,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  color: string,
+) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len < 2) return;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const head = 6;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.moveTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+  ctx.lineTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+  ctx.stroke();
+}
 
 export function PhysicsPlayground() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationFrameRef = useRef<number | null>(null);
-
-  // Simulation Parameters
-  const [speed, setSpeed] = useState(30); // m/s
-  const [angle, setAngle] = useState(45); // degrees
-  const [envKey, setEnvKey] = useState<string>("earth");
-  const [mass, setMass] = useState(5); // kg
-  const [airResistance, setAirResistance] = useState(false);
+  const [params] = useSearchParams();
+  const [p, setP] = useState(() => readParams(params));
+  const { g } = ENVIRONMENTS[p.env];
+  const flight = useMemo(
+    () => simulateLaunch({ speed: p.speed, angle: p.angle, mass: p.mass, drag: p.drag, g }),
+    [p, g],
+  );
+  const ideal = useMemo(
+    () => simulateLaunch({ speed: p.speed, angle: p.angle, mass: p.mass, drag: false, g }),
+    [p, g],
+  );
+  const [past, setPast] = useState<Sample[][]>([]);
+  const [playing, setPlaying] = useState(false);
+  const [slow, setSlow] = useState(false);
   const [showVectors, setShowVectors] = useState(true);
-  const [slowMo, setSlowMo] = useState(false);
+  const [t, setT] = useState(0);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const drawRef = useRef<() => void>(() => {});
+  const end = flight[flight.length - 1];
+  const idealEnd = ideal[ideal.length - 1];
+  const simMaxH = useMemo(() => maxHeight(flight), [flight]);
+  const idealMaxH = useMemo(() => maxHeight(ideal), [ideal]);
+  const now = sampleAt(flight, t);
+  const done = t >= end.t;
 
-  // Simulation State
-  const [isRunning, setIsRunning] = useState(false);
-  const [isFinished, setIsFinished] = useState(false);
-  const [time, setTime] = useState(0);
-  const [telemetry, setTelemetry] = useState({
-    x: 0,
-    y: 0,
-    vx: 0,
-    vy: 0,
-    maxH: 0,
-    range: 0,
-    flightTime: 0,
-  });
-
-  // Trail history
-  const trailRef = useRef<{ x: number; y: number }[]>([]);
-
-  const g = ENVIRONMENTS[envKey].g;
-  const EnvIcon = getIcon(ENVIRONMENTS[envKey].icon);
-  const rad = (angle * Math.PI) / 180;
-  const v0x = speed * Math.cos(rad);
-  const v0y = speed * Math.sin(rad);
-
-  // Theoretical calculations (vacuum)
-  const theoreticalMaxH = (v0y * v0y) / (2 * g);
-  const theoreticalFlightTime = (2 * v0y) / g;
-  const theoreticalRange = (v0x * 2 * v0y) / g;
-
-  // Active state ref for loop
-  const simState = useRef({
-    x: 0,
-    y: 0,
-    vx: v0x,
-    vy: v0y,
-    t: 0,
-    maxH: 0,
-  });
-
-  const drawScene = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const width = canvas.width;
-    const height = canvas.height;
-
-    // Clear with dark/light dynamic styling
-    ctx.clearRect(0, 0, width, height);
-
-    // Scaling factors (canvas pixels per physical meter)
-    // Scale dynamically based on predicted range
-    const maxDimension = Math.max(theoreticalRange * 1.15, theoreticalMaxH * 2.2, 80);
-    const scale = Math.min((width - 80) / maxDimension, (height - 90) / (maxDimension * 0.6));
-    const originX = 50;
-    const originY = height - 40;
-
-    // 1. Grid Lines
-    ctx.strokeStyle = "rgba(128, 128, 128, 0.12)";
-    ctx.lineWidth = 1;
-    const step = maxDimension > 200 ? 50 : 20;
-
-    for (let x = 0; x <= maxDimension; x += step) {
-      const px = originX + x * scale;
-      if (px > width - 20) break;
-      ctx.beginPath();
-      ctx.moveTo(px, 20);
-      ctx.lineTo(px, originY);
-      ctx.stroke();
-
-      ctx.fillStyle = "rgba(128, 128, 128, 0.5)";
-      ctx.font = "10px monospace";
-      ctx.fillText(`${x}m`, px - 10, originY + 18);
-    }
-
-    for (let y = 0; y <= maxDimension * 0.6; y += step) {
-      const py = originY - y * scale;
-      if (py < 20) break;
-      ctx.beginPath();
-      ctx.moveTo(originX, py);
-      ctx.lineTo(width - 20, py);
-      ctx.stroke();
-
-      ctx.fillStyle = "rgba(128, 128, 128, 0.5)";
-      ctx.font = "10px monospace";
-      ctx.fillText(`${y}m`, originX - 32, py + 3);
-    }
-
-    // 2. Ground line
-    ctx.strokeStyle = "hsl(180, 70%, 38%)";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(originX - 20, originY);
-    ctx.lineTo(width - 10, originY);
-    ctx.stroke();
-
-    // 3. Trajectory trail
-    if (trailRef.current.length > 1) {
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
-      ctx.lineWidth = 2;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(originX + trailRef.current[0].x * scale, originY - trailRef.current[0].y * scale);
-      for (let i = 1; i < trailRef.current.length; i++) {
-        ctx.lineTo(originX + trailRef.current[i].x * scale, originY - trailRef.current[i].y * scale);
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    // 4. Launcher Cannon Base
-    const radCurrent = (angle * Math.PI) / 180;
-    const cannonLen = 28;
-    const cannonEndX = originX + cannonLen * Math.cos(radCurrent);
-    const cannonEndY = originY - cannonLen * Math.sin(radCurrent);
-
-    ctx.strokeStyle = "rgba(100, 116, 139, 0.9)";
-    ctx.lineWidth = 6;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(originX, originY);
-    ctx.lineTo(cannonEndX, cannonEndY);
-    ctx.stroke();
-
-    ctx.fillStyle = "rgba(71, 85, 105, 1)";
-    ctx.beginPath();
-    ctx.arc(originX, originY, 8, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 5. Projectile Ball
-    const currX = originX + simState.current.x * scale;
-    const currY = originY - simState.current.y * scale;
-
-    // Glow aura
-    const gradient = ctx.createRadialGradient(currX, currY, 2, currX, currY, 14);
-    gradient.addColorStop(0, "rgba(56, 189, 248, 1)");
-    gradient.addColorStop(0.5, "rgba(14, 165, 233, 0.6)");
-    gradient.addColorStop(1, "rgba(14, 165, 233, 0)");
-
-    ctx.fillStyle = gradient;
-    ctx.beginPath();
-    ctx.arc(currX, currY, 14, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.arc(currX, currY, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 6. Velocity Vectors (if enabled)
-    if (showVectors && (isRunning || simState.current.t > 0)) {
-      const vScale = 0.8;
-      // Total velocity vector (Cyan)
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(currX, currY);
-      ctx.lineTo(currX + simState.current.vx * vScale, currY - simState.current.vy * vScale);
-      ctx.stroke();
-
-      // Gravity vector (Rose/Red pointing straight down)
-      ctx.strokeStyle = "#f43f5e";
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(currX, currY);
-      ctx.lineTo(currX, currY + g * 1.5);
-      ctx.stroke();
-    }
-  }, [angle, g, theoreticalRange, theoreticalMaxH, showVectors, isRunning]);
-
-  const resetSim = useCallback(() => {
-    if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
-    setIsRunning(false);
-    setIsFinished(false);
-    setTime(0);
-    trailRef.current = [];
-    simState.current = {
-      x: 0,
-      y: 0,
-      vx: speed * Math.cos((angle * Math.PI) / 180),
-      vy: speed * Math.sin((angle * Math.PI) / 180),
-      t: 0,
-      maxH: 0,
-    };
-    setTelemetry({
-      x: 0,
-      y: 0,
-      vx: simState.current.vx,
-      vy: simState.current.vy,
-      maxH: 0,
-      range: theoreticalRange,
-      flightTime: theoreticalFlightTime,
-    });
-    drawScene();
-  }, [speed, angle, theoreticalRange, theoreticalFlightTime, drawScene]);
-
-  // Main Numerical Integration Loop
+  // Tautan eksperimen lain di rute yang sama tidak me-remount komponen,
+  // jadi ikuti perubahan query tanpa menimpa slider saat mount.
+  const lastSearch = useRef(params.toString());
   useEffect(() => {
-    if (!isRunning) return;
+    const search = params.toString();
+    if (search === lastSearch.current) return;
+    lastSearch.current = search;
+    setP(readParams(params));
+    setPlaying(false);
+    setT(0);
+  }, [params]);
 
-    const dtBase = 0.016; // 60 FPS baseline (seconds)
-    let lastTelemetryAt = -1;
+  const change = (patch: Partial<typeof p>) => {
+    if (done) setPast((old) => [...old, flight].slice(-COMPARE_MAX));
+    setPlaying(false);
+    setT(0);
+    setP((old) => ({ ...old, ...patch }));
+  };
 
-    // Respect reduced motion: integrate the whole flight in one pass and render
-    // the final state, instead of animating frame by frame.
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const loop = (currentTime: number) => {
-      void currentTime; // timestamp kept for API compat, fixed-step integration below
-
-      // Numerical step (Euler-Cromer integration)
-      const subSteps = 4;
-      const speedMultiplier = slowMo ? 0.4 : 1.0;
-      const dt = (dtBase * speedMultiplier) / subSteps;
-
-      for (let s = 0; s < subSteps; s++) {
-        let ax = 0;
-        let ay = -g;
-
-        // Optional aerodynamic drag
-        if (airResistance) {
-          const vMag = Math.hypot(simState.current.vx, simState.current.vy);
-          const kDrag = 0.015 / mass;
-          ax -= kDrag * vMag * simState.current.vx;
-          ay -= kDrag * vMag * simState.current.vy;
-        }
-
-        simState.current.vx += ax * dt;
-        simState.current.vy += ay * dt;
-        simState.current.x += simState.current.vx * dt;
-        simState.current.y += simState.current.vy * dt;
-        simState.current.t += dt;
-
-        if (simState.current.y > simState.current.maxH) {
-          simState.current.maxH = simState.current.y;
-        }
-
-        // Ground hit check
-        if (simState.current.y <= 0 && simState.current.t > 0.05) {
-          simState.current.y = 0;
-          setIsRunning(false);
-          setIsFinished(true);
-          break;
-        }
-      }
-
-      // Append trail sample
-      trailRef.current.push({ x: simState.current.x, y: simState.current.y });
-      if (trailRef.current.length > 500) {
-        trailRef.current.shift();
-      }
-
-      // Throttle React state updates to ~15fps; the canvas keeps drawing at
-      // 60fps, so the HUD reads live without a full re-render every frame.
-      if (simState.current.t - lastTelemetryAt >= 0.066) {
-        lastTelemetryAt = simState.current.t;
-        setTime(simState.current.t);
-        setTelemetry({
-          x: simState.current.x,
-          y: simState.current.y,
-          vx: simState.current.vx,
-          vy: simState.current.vy,
-          maxH: simState.current.maxH,
-          range: simState.current.x,
-          flightTime: simState.current.t,
-        });
-      }
-
-      drawScene();
-
-      const stillFlying = simState.current.y > 0 || simState.current.t <= 0.05;
-      if (stillFlying) {
-        animationFrameRef.current = requestAnimationFrame(loop);
-      } else {
-        // Final sync so the last frame's values are shown exactly.
-        setTime(simState.current.t);
-        setTelemetry({
-          x: simState.current.x,
-          y: simState.current.y,
-          vx: simState.current.vx,
-          vy: simState.current.vy,
-          maxH: simState.current.maxH,
-          range: simState.current.x,
-          flightTime: simState.current.t,
-        });
-      }
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (ts: number) => {
+      const dt = Math.max(0, Math.min(0.05, (ts - last) / 1000)) * (slow ? 0.4 : 1);
+      last = ts;
+      setT((v) => Math.min(end.t, v + dt));
+      raf = requestAnimationFrame(tick);
     };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, slow, end.t]);
 
-    if (prefersReduced) {
-      // Integrate the whole flight in one synchronous pass, then draw the final
-      // state — no animation, but the physics result is identical.
-      let guard = 0;
-      while ((simState.current.y > 0 || simState.current.t <= 0.05) && guard++ < 2000) {
-        const subSteps = 4;
-        const dt = dtBase / subSteps;
-        for (let s = 0; s < subSteps; s++) {
-          let ay = -g;
-          if (airResistance) {
-            const vMag = Math.hypot(simState.current.vx, simState.current.vy);
-            const kDrag = 0.015 / mass;
-            ay -= kDrag * vMag * simState.current.vy;
-          }
-          simState.current.vy += ay * dt;
-          simState.current.x += simState.current.vx * dt;
-          simState.current.y += simState.current.vy * dt;
-          simState.current.t += dt;
-          if (simState.current.y > simState.current.maxH) simState.current.maxH = simState.current.y;
-          if (simState.current.y <= 0 && simState.current.t > 0.05) {
-            simState.current.y = 0;
-            break;
-          }
-        }
-      }
-      trailRef.current.push({ x: simState.current.x, y: simState.current.y });
-      setIsRunning(false);
-      setIsFinished(true);
-      setTime(simState.current.t);
-      setTelemetry({
-        x: simState.current.x,
-        y: simState.current.y,
-        vx: simState.current.vx,
-        vy: simState.current.vy,
-        maxH: simState.current.maxH,
-        range: simState.current.x,
-        flightTime: simState.current.t,
-      });
-      drawScene();
+  useEffect(() => {
+    if (done) setPlaying(false);
+  }, [done]);
+
+  const launch = () => {
+    if (playing) {
+      setPlaying(false);
       return;
     }
-
-    animationFrameRef.current = requestAnimationFrame(loop);
-
-    return () => {
-      if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
-    };
-  }, [isRunning, g, mass, airResistance, slowMo, drawScene]);
-
-  // Redraw when parameters change
-  useEffect(() => {
-    resetSim();
-  }, [speed, angle, envKey, mass, airResistance, resetSim]);
-
-  // Handle Canvas Resize
-  useEffect(() => {
-    const handleResize = () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      const ctx = canvas.getContext("2d");
-      // resetTransform before scaling so repeated resizes don't compound DPR.
-      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawScene();
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [drawScene]);
-
-  const handleLaunch = () => {
-    if (isFinished) {
-      resetSim();
-    }
-    setIsRunning(true);
+    if (done) setT(0);
+    if (prefersReducedMotion()) setT(end.t);
+    else setPlaying(true);
   };
 
-  const handlePause = () => {
-    setIsRunning(false);
+  const reset = () => {
+    setPlaying(false);
+    setT(0);
   };
 
-  // Determine dynamic misconception insight
-  const getPedagogicalInsight = () => {
-    if (angle === 45 && !airResistance) {
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const draw = () => {
+      const { ctx, width, height } = fitCanvas(canvas);
+      const ball = sampleAt(flight, t);
+      const allRuns = [flight, ideal, ...past];
+      const xMax = Math.max(20, Math.max(...allRuns.map((r) => r[r.length - 1].x)) * 1.1);
+      const yMax = Math.max(20, Math.max(...allRuns.map((r) => maxHeight(r))) * 1.1);
+      const left = 48;
+      const right = 20;
+      const top = 24;
+      const bottom = 32;
+      const scale = Math.min((width - left - right) / xMax, (height - top - bottom) / yMax);
+      // Wadah yang lebih pendek dari padding membuat skala <= 0 dan loop grid tak berujung.
+      if (!Number.isFinite(scale) || scale <= 0) return;
+      const originX = left;
+      const originY = height - bottom;
+      const px = (x: number) => originX + x * scale;
+      const py = (y: number) => originY - y * scale;
+
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = STAGE.grid;
+      const step = niceStep(72 / scale);
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.textAlign = "center";
+      for (let x = 0; px(x) <= width - right; x += step) {
+        tracePath(ctx, [{ x, y: 0 }, { x, y: (py(0) - top) / scale }], px, py);
+        ctx.fillStyle = STAGE.text;
+        ctx.fillText(`${x}`, px(x), originY + 18);
+      }
+      ctx.textAlign = "right";
+      for (let y = step; py(y) >= top; y += step) {
+        tracePath(ctx, [{ x: 0, y }, { x: xMax, y }], px, py);
+        ctx.fillStyle = STAGE.text;
+        ctx.fillText(`${y}`, originX - 8, py(y) + 4);
+      }
+
+      ctx.strokeStyle = STAGE.axis;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(originX - 12, originY);
+      ctx.lineTo(width - 12, originY);
+      ctx.stroke();
+
+      past.forEach((run) => {
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        ctx.strokeStyle = STAGE.axis;
+        ctx.lineWidth = 1.5;
+        tracePath(ctx, run, px, py);
+        ctx.restore();
+      });
+
+      if (p.drag) {
+        ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = STAGE.warm;
+        ctx.lineWidth = 2;
+        tracePath(ctx, ideal, px, py);
+        ctx.setLineDash([]);
+      }
+
+      const traced = [...flight.filter((s) => s.t <= t), ball];
+      ctx.strokeStyle = STAGE.truth;
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      tracePath(ctx, traced, px, py);
+
+      const rad = (p.angle * Math.PI) / 180;
+      ctx.strokeStyle = STAGE.axis;
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(originX, originY);
+      ctx.lineTo(originX + Math.cos(rad) * 26, originY - Math.sin(rad) * 26);
+      ctx.stroke();
+      ctx.fillStyle = STAGE.text;
+      ctx.beginPath();
+      ctx.arc(originX, originY, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = STAGE.chalk;
+      ctx.beginPath();
+      ctx.arc(px(ball.x), py(ball.y), 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (showVectors) {
+        const vScale = 1.1;
+        drawArrow(
+          ctx,
+          px(ball.x),
+          py(ball.y),
+          px(ball.x) + ball.vx * vScale,
+          py(ball.y) - ball.vy * vScale,
+          STAGE.truth,
+        );
+        const gLen = Math.min(48, Math.max(14, g * 2));
+        drawArrow(ctx, px(ball.x), py(ball.y), px(ball.x), py(ball.y) + gLen, STAGE.warm);
+      }
+    };
+
+    drawRef.current = draw;
+    draw();
+  }, [flight, ideal, past, t, p, showVectors, g]);
+
+  // Resize dipisah dari effect gambar: kalau digabung, ResizeObserver dibuat
+  // ulang setiap kali `t` berubah (60x/detik selama animasi).
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const observer = new ResizeObserver(() => drawRef.current());
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
+
+  const copyExperimentLink = async () => {
+    const q = new URLSearchParams({
+      v: String(p.speed),
+      a: String(p.angle),
+      m: String(p.mass),
+      env: p.env,
+    });
+    if (p.drag) q.set("drag", "1");
+    const url = `${location.origin}/laboratory/?${q.toString()}#physics-playground`;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success("Tautan percobaan disalin.");
+    } catch {
+      toast.error("Gagal menyalin tautan percobaan.");
+    }
+  };
+
+  const downloadCsv = () => {
+    const rows = ["t,x,y,vx,vy"];
+    const lastIdx = flight.length - 1;
+    flight.forEach((s, i) => {
+      if (i % 8 === 0 || i === lastIdx) {
+        rows.push(`${s.t.toFixed(4)},${s.x.toFixed(4)},${s.y.toFixed(4)},${s.vx.toFixed(4)},${s.vy.toFixed(4)}`);
+      }
+    });
+    const blob = new Blob([`${rows.join("\n")}\n`], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `proyektil-${p.env}-v${p.speed}-a${p.angle}.csv`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const getInsight = () => {
+    if (p.drag) {
       return {
-        title: "Kondisi Jangkauan Maksimum (Angle 45°)",
-        text: "Pada ruang hampa di medan datar, sudut 45° terbukti matematis menghasilkan jangkauan terjauh karena fungsi sin(2θ) mencapai nilai maksimum (1.0).",
-        highlight: "Optimal Range",
+        title: "Dinamika aerodinamika dan hambatan udara",
+        text: "Dengan hambatan udara aktif, lintasan proyektil tidak lagi simetris (bukan parabola murni). Sudut terjauh turun di bawah 45°.",
       };
     }
-    if (envKey === "moon") {
+    if (p.env === "moon") {
       return {
-        title: "Pengaruh Gravitasi Rendah (Bulan: 1.62 m/s²)",
-        text: "Dengan gravitasi hanya ~1/6 Bumi, proyektil memerlukan waktu jauh lebih lama untuk melambat secara vertikal, melipatgandakan jangkauan dan tinggi maksimum hingga 6 kali lipat!",
-        highlight: "Lunar Kinematics",
+        title: "Pengaruh gravitasi rendah (Bulan: 1.62 m/s²)",
+        text: "Dengan gravitasi hanya sekitar 1/6 Bumi, proyektil memerlukan waktu jauh lebih lama untuk melambat secara vertikal, sehingga jangkauan dan tinggi maksimumnya meningkat sekitar 6 kali lipat.",
       };
     }
-    if (mass > 10 && !airResistance) {
+    if (p.mass > 10) {
       return {
-        title: "Membantah Miskonsepsi Aristotelian Massa",
-        text: "Perhatikan: Mengubah massa proyektil (saat gesekan udara mati) TIDAK mengubah jarak atau waktu tempuh. Di ruang hampa, percepatan gravitasi independen dari massa!",
-        highlight: "Mass Invariance",
+        title: "Membantah miskonsepsi massa Aristotelian",
+        text: "Saat hambatan udara mati, mengubah massa proyektil tidak mengubah jarak atau waktu tempuh. Di ruang hampa, percepatan gravitasi tidak bergantung pada massa.",
       };
     }
-    if (airResistance) {
+    if (p.angle === 45) {
       return {
-        title: "Dinamika Aerodinamika & Drag Terdistribusi",
-        text: "Dengan hambatan udara aktif, lintasan proyektil tidak lagi simetris (bukan parabola murni). Sudut optimal untuk jangkauan terjauh bergeser ke bawah 45° (~38°-42°).",
-        highlight: "Real-world Drag",
+        title: "Kondisi jangkauan maksimum (sudut 45°)",
+        text: "Pada ruang hampa di medan datar, sudut 45° menghasilkan jangkauan terjauh karena sin(2θ) mencapai nilai maksimum 1,0.",
       };
     }
     return {
-      title: "Prinsip Independensi Gerak Horizontal & Vertikal",
+      title: "Prinsip independensi gerak horizontal dan vertikal",
       text: "Gerak parabola adalah perpaduan GLB (kecepatan horizontal konstan) dan GLBB vertikal (dipengaruhi percepatan gravitasi g). Keduanya independen satu sama lain.",
-      highlight: "Galilean Principle",
     };
   };
 
-  const insight = getPedagogicalInsight();
+  const insight = getInsight();
+  const launchLabel = playing ? "Jeda" : done ? "Luncurkan lagi" : t > 0 ? "Lanjut" : "Luncurkan";
 
   return (
-    <section id="physics-playground" className="section-padding bg-muted/30 border-y border-border/60 relative overflow-hidden">
-      {/* Subtle background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-blue-500/5 blur-3xl pointer-events-none" />
+    <section id="physics-playground" className="section-padding border-y border-border/60 bg-muted/30">
+      <div className="container-max">
+        <FadeIn>
+          <h2 className="h-display text-3xl text-foreground sm:text-4xl">Lab proyektil</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Ubah satu besaran, luncurkan, lalu bandingkan. Lintasan sebelumnya tetap terlihat.
+          </p>
+        </FadeIn>
 
-      <div className="container-max relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <FadeIn delay={0.1}>
-              <h2 className="h-display text-3xl sm:text-4xl lg:text-5xl text-foreground mt-2 mb-3 leading-tight">
-                Virtual Physics <span className="text-accent-text">Playground</span>
-              </h2>
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <p className="text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed">
-                Eksplorasi hukum kinematika proyektil secara interaktif dengan mesin integrasi numerik 60 FPS.
-                Manipulasi parameter fisika dan amati konsekuensi teoretisnya secara real-time.
-              </p>
-            </FadeIn>
-          </div>
-
-          <FadeIn delay={0.3} className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
-              <span className="size-2 rounded-full bg-primary animate-pulse" />
-              Real-time Physics Engine
-            </span>
-          </FadeIn>
-        </div>
-
-        {/* Playground Workbench Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Main Simulation Viewport (Canvas + HUD) */}
-          <div className="lg:col-span-8 flex flex-col gap-4">
-            <div className="relative rounded-2xl overflow-hidden border bg-card">
-              {/* Canvas Viewport */}
-              <div className="relative w-full h-[360px] sm:h-[420px] bg-gradient-to-b from-background via-card to-background">
-                <canvas
-                  ref={canvasRef}
-                  className="w-full h-full block cursor-crosshair"
-                />
-
-                {/* Live HUD Overlay */}
-                <div className="absolute top-4 left-4 flex flex-wrap gap-2 pointer-events-none">
-                  <div className="px-3 py-1.5 rounded-xl border bg-card/90 backdrop-blur-md text-[11px] font-mono shadow-sm">
-                    <span className="text-muted-foreground">Waktu (t): </span>
-                    <span className="font-bold text-foreground">{time.toFixed(2)}s</span>
-                  </div>
-                  <div className="px-3 py-1.5 rounded-xl border bg-card/90 backdrop-blur-md text-[11px] font-mono shadow-sm">
-                    <span className="text-muted-foreground">Jarak (x): </span>
-                    <span className="font-bold text-foreground">{telemetry.x.toFixed(1)}m</span>
-                  </div>
-                  <div className="px-3 py-1.5 rounded-xl border bg-card/90 backdrop-blur-md text-[11px] font-mono shadow-sm">
-                    <span className="text-muted-foreground">Tinggi (y): </span>
-                    <span className="font-bold text-foreground">{telemetry.y.toFixed(1)}m</span>
-                  </div>
-                </div>
-
-                {/* Environment Badge Overlay */}
-                <div className="absolute top-4 right-4 pointer-events-none">
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-card/90 backdrop-blur-md text-xs font-semibold shadow-sm">
-                    <EnvIcon size={16} className={ENVIRONMENTS[envKey].color} aria-hidden="true" />
-                    <span className="text-foreground">{ENVIRONMENTS[envKey].name}</span>
-                    <span className="text-muted-foreground font-mono">({g} m/s²)</span>
-                  </div>
-                </div>
-
-                {/* Vectors Legend Indicator */}
-                {showVectors && (
-                  <div className="absolute bottom-4 left-4 flex items-center gap-3 px-3 py-1.5 rounded-xl border bg-card/90 backdrop-blur-md text-[10px] font-mono pointer-events-none">
-                    <span className="flex items-center gap-1 text-sky-500 font-bold">
-                      <span className="size-2 rounded-full bg-sky-500" /> Vektor Kecepatan (v)
-                    </span>
-                    <span className="flex items-center gap-1 text-rose-500 font-bold">
-                      <span className="size-2 rounded-full bg-rose-500" /> Gravitasi (g)
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              {/* Viewport Action Controls Bar */}
-              <div className="p-4 bg-muted/40 border-t flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  {!isRunning ? (
-                    <Button
-                      size="sm"
-                      onClick={handleLaunch}
-                      className="rounded-xl bg-accent text-accent-foreground hover:bg-accent/90 font-bold shadow-md hover:shadow-lg"
-                    >
-                      <Play fill="currentColor" />
-                      {isFinished ? "Luncurkan Lagi" : "Luncurkan Proyektil"}
-                    </Button>
-                  ) : (
-                    <Button
-                      size="sm"
-                      onClick={handlePause}
-                      className="rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shadow-md"
-                    >
-                      <Pause fill="currentColor" />
-                      Jeda
-                    </Button>
-                  )}
-
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={resetSim}
-                    className="rounded-xl bg-card hover:bg-muted hover:text-foreground"
-                    title="Reset Posisi Awal"
-                  >
-                    <RotateCcw />
-                    Reset
-                  </Button>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setShowVectors(!showVectors)}
-                    className={cn(
-                      "rounded-xl",
-                      showVectors
-                        ? "border-primary/30 bg-primary/10 text-primary hover:bg-primary/10 hover:text-primary"
-                        : "bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
-                    )}
-                  >
-                    <Eye />
-                    Vektor Gaya
-                  </Button>
-
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSlowMo(!slowMo)}
-                    className={cn(
-                      "rounded-xl",
-                      slowMo
-                        ? "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400"
-                        : "bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
-                    )}
-                  >
-                    Slow Motion (0.4x)
-                  </Button>
-                </div>
-              </div>
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="flex flex-col gap-4 lg:col-span-8">
+            <div className="overflow-hidden rounded-2xl border" style={{ background: STAGE.bg }}>
+              <canvas
+                ref={canvasRef}
+                role="img"
+                aria-label={`Papan simulasi di ${ENVIRONMENTS[p.env].name}: kecepatan ${p.speed} meter per detik, sudut ${p.angle} derajat, massa ${p.mass} kilogram, hambatan udara ${p.drag ? "aktif" : "mati"}. Waktu ${now.t.toFixed(2)} detik, posisi ${now.x.toFixed(1)} meter dan ${now.y.toFixed(1)} meter, jarak akhir ${end.x.toFixed(1)} meter.`}
+                className="block h-[320px] w-full sm:h-[420px]"
+              />
             </div>
 
-            {/* Pedagogical Misconception Callout Box */}
-            <m.div
-              key={insight.title}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="p-5 rounded-2xl border bg-card flex items-start gap-4"
-            >
-              <div className="size-10 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                <Lightbulb size={18} className="text-accent-text" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+              <span className="flex items-center gap-2">
+                <span className="size-3 rounded-sm" style={{ background: STAGE.truth }} aria-hidden="true" />
+                Lintasan sekarang
+              </span>
+              {p.drag && (
+                <span className="flex items-center gap-2">
+                  <span className="size-3 rounded-sm border-2 border-dashed" style={{ borderColor: STAGE.warm }} aria-hidden="true" />
+                  Tanpa hambatan udara
+                </span>
+              )}
+              {past.length > 0 && (
+                <span className="flex items-center gap-2">
+                  <span className="size-3 rounded-sm" style={{ background: STAGE.axis }} aria-hidden="true" />
+                  Percobaan sebelumnya ({past.length})
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs tabular-nums text-foreground">
+              <span>t = {now.t.toFixed(2)} s</span>
+              <span>x = {now.x.toFixed(1)} m</span>
+              <span>y = {now.y.toFixed(1)} m</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Button onClick={launch} className="h-11 rounded-xl">
+                {playing ? <Pause /> : <Play />}
+                {launchLabel}
+              </Button>
+              <Button variant="outline" onClick={reset} className="h-11 rounded-xl hover:bg-muted hover:text-foreground">
+                <RotateCcw />
+                Reset
+              </Button>
+              <Button
+                variant="outline"
+                aria-pressed={showVectors}
+                onClick={() => setShowVectors((v) => !v)}
+                className={cn("h-11 rounded-xl hover:bg-muted hover:text-foreground", showVectors && "bg-muted")}
+              >
+                <Eye />
+                Vektor
+              </Button>
+              <Button
+                variant="outline"
+                aria-pressed={slow}
+                onClick={() => setSlow((v) => !v)}
+                className={cn("h-11 rounded-xl hover:bg-muted hover:text-foreground", slow && "bg-muted")}
+              >
+                <Gauge />
+                Slow Motion (0.4x)
+              </Button>
+              {past.length > 0 && (
+                <Button
+                  variant="outline"
+                  onClick={() => setPast([])}
+                  className="h-11 rounded-xl hover:bg-muted hover:text-foreground"
+                >
+                  <Trash2 />
+                  Hapus pembanding
+                </Button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="ghost" size="sm" onClick={() => { void copyExperimentLink(); }} className="h-11 hover:bg-muted hover:text-foreground">
+                <Link2 />
+                Salin tautan percobaan
+              </Button>
+              <Button variant="ghost" size="sm" onClick={downloadCsv} className="h-11 hover:bg-muted hover:text-foreground">
+                <Download />
+                Unduh CSV
+              </Button>
+            </div>
+
+            <div className="rounded-2xl border bg-card p-5">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b text-xs font-semibold text-muted-foreground">
+                    <th scope="col" className="pb-2 font-semibold">Besaran</th>
+                    <th scope="col" className="pb-2 text-right font-semibold">Simulasi</th>
+                    <th scope="col" className="pb-2 text-right font-semibold">Vakum</th>
+                  </tr>
+                </thead>
+                <tbody className="font-mono tabular-nums">
+                  <tr>
+                    <td className="py-1.5 text-muted-foreground">Tinggi maks</td>
+                    <td className="py-1.5 text-right">{simMaxH.toFixed(1)} m</td>
+                    <td className="py-1.5 text-right">{idealMaxH.toFixed(1)} m</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1.5 text-muted-foreground">Jarak</td>
+                    <td className="py-1.5 text-right">{end.x.toFixed(1)} m</td>
+                    <td className="py-1.5 text-right">{idealEnd.x.toFixed(1)} m</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1.5 text-muted-foreground">Waktu</td>
+                    <td className="py-1.5 text-right">{end.t.toFixed(2)} s</td>
+                    <td className="py-1.5 text-right">{idealEnd.t.toFixed(2)} s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="flex items-start gap-4 rounded-2xl border bg-card p-5">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/10">
+                <Lightbulb className="size-5 text-accent-text" aria-hidden="true" />
               </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent/10 text-accent-text border border-accent/20">
-                    {insight.highlight}
-                  </span>
-                  <h4 className="text-xs font-bold text-foreground">{insight.title}</h4>
-                </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {insight.text}
-                </p>
+              <div className="flex flex-col gap-1">
+                <h3 className="text-sm font-bold text-foreground">{insight.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{insight.text}</p>
               </div>
-            </m.div>
+            </div>
           </div>
 
-          {/* Controls & Telemetry Dashboard */}
-          <div className="lg:col-span-4 flex flex-col gap-4">
-            <div className="p-6 rounded-2xl border bg-card flex flex-col gap-6">
-              <h3 className="text-sm font-bold text-foreground flex items-center gap-2 border-b pb-3">
-                <Compass size={16} className="text-primary" />
-                Parameter Eksperimen
-              </h3>
+          <div className="flex flex-col gap-5 lg:col-span-4">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="speed" className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                <Gauge className="size-4 text-muted-foreground" aria-hidden="true" />
+                Kecepatan awal
+              </label>
+              <input
+                id="speed"
+                type="range"
+                min={10}
+                max={60}
+                step={1}
+                value={p.speed}
+                onChange={(e) => change({ speed: Number(e.target.value) })}
+                aria-label="Kecepatan awal"
+                aria-valuetext={`${p.speed} meter per detik`}
+                className="w-full accent-accent"
+              />
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">{p.speed} m/s</span>
+            </div>
 
-              {/* Speed Slider */}
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground font-medium flex items-center gap-1.5">
-                    <Gauge size={13} /> Kecepatan Awal (v₀)
-                  </span>
-                  <span className="font-mono font-bold text-foreground">{speed} m/s</span>
-                </div>
-                <input
-                  type="range"
-                  min="10"
-                  max="60"
-                  value={speed}
-                  onChange={(e) => setSpeed(Number(e.target.value))}
-                  aria-label="Kecepatan awal"
-                  aria-valuetext={`${speed} meter per sekon`}
-                  className="w-full accent-accent cursor-pointer"
-                />
-              </div>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="angle" className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                <Compass className="size-4 text-muted-foreground" aria-hidden="true" />
+                Sudut elevasi
+              </label>
+              <input
+                id="angle"
+                type="range"
+                min={15}
+                max={85}
+                step={1}
+                value={p.angle}
+                onChange={(e) => change({ angle: Number(e.target.value) })}
+                aria-label="Sudut elevasi"
+                aria-valuetext={`${p.angle} derajat`}
+                className="w-full accent-accent"
+              />
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">{p.angle}°</span>
+            </div>
 
-              {/* Angle Slider */}
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground font-medium flex items-center gap-1.5">
-                    <Compass size={13} /> Sudut Elevasi (θ)
-                  </span>
-                  <span className="font-mono font-bold text-foreground">{angle}°</span>
-                </div>
-                <input
-                  type="range"
-                  min="15"
-                  max="85"
-                  value={angle}
-                  onChange={(e) => setAngle(Number(e.target.value))}
-                  aria-label="Sudut elevasi"
-                  aria-valuetext={`${angle} derajat`}
-                  className="w-full accent-accent cursor-pointer"
-                />
-              </div>
-
-              {/* Celestial Environment Selection */}
-              <div className="flex flex-col gap-2">
-                <label className="text-xs text-muted-foreground font-medium flex items-center gap-1.5">
-                  <Globe2 size={13} /> Gravitasi Benda Langit (g)
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {Object.entries(ENVIRONMENTS).map(([key, env]) => {
-                    const EnvOptionIcon = getIcon(env.icon);
-                    return (
+            <div className="flex flex-col gap-2">
+              <span className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                <Globe2 className="size-4 text-muted-foreground" aria-hidden="true" />
+                Lingkungan
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {(Object.keys(ENVIRONMENTS) as EnvKey[]).map((key) => {
+                  const env = ENVIRONMENTS[key];
+                  const Icon = getIcon(env.icon);
+                  return (
                     <Button
                       key={key}
                       variant="outline"
                       size="sm"
-                      onClick={() => setEnvKey(key)}
+                      aria-pressed={p.env === key}
+                      onClick={() => p.env !== key && change({ env: key })}
                       className={cn(
-                        "h-auto justify-start rounded-xl px-2.5 py-2 text-xs font-semibold",
-                        envKey === key
-                          ? "border-primary bg-primary/10 text-primary shadow-sm hover:bg-primary/10 hover:text-primary"
-                          : "border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
+                        "h-11 rounded-xl hover:bg-muted hover:text-foreground",
+                        p.env === key && "border-primary bg-muted text-foreground",
                       )}
                     >
-                      <EnvOptionIcon className={env.color} aria-hidden="true" />
-                      <span className="flex flex-col text-left">
-                        <span className="leading-tight">{env.name}</span>
-                        <span className="text-[10px] font-mono opacity-75">{env.g} m/s²</span>
-                      </span>
+                      <Icon />
+                      {env.name}
                     </Button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Mass Slider */}
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground font-medium flex items-center gap-1.5">
-                    <Scale size={13} /> Massa Benda (m)
-                  </span>
-                  <span className="font-mono font-bold text-foreground">{mass} kg</span>
-                </div>
-                <input
-                  type="range"
-                  min="1"
-                  max="20"
-                  value={mass}
-                  onChange={(e) => setMass(Number(e.target.value))}
-                  aria-label="Massa proyektil"
-                  aria-valuetext={`${mass} kilogram`}
-                  className="w-full accent-accent cursor-pointer"
-                />
-              </div>
-
-              {/* Air Resistance Toggle */}
-              <div className="pt-2 border-t flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Wind size={15} className="text-muted-foreground" />
-                  <div>
-                    <div className="text-xs font-bold text-foreground">Hambatan Udara</div>
-                    <div className="text-[10px] text-muted-foreground">Aerodynamic Drag Effect</div>
-                  </div>
-                </div>
-                <Button
-                  variant="outline"
-                  onClick={() => setAirResistance(!airResistance)}
-                  role="switch"
-                  aria-checked={airResistance}
-                  aria-label="Hambatan Udara"
-                  className={cn(
-                    "relative h-6 w-11 justify-start rounded-full border-0 p-1 shadow-none transition-colors",
-                    airResistance ? "bg-accent hover:bg-accent" : "bg-muted hover:bg-muted"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "block size-4 rounded-full bg-white shadow-md transition-transform",
-                      airResistance ? "translate-x-5" : "translate-x-0"
-                    )}
-                  />
-                </Button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Live Telemetry Summary Card */}
-            <div className="p-5 rounded-2xl border bg-card/90 flex flex-col gap-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <Sparkles size={12} className="text-amber-500" />
-                Hasil Prediksi Teoretis (Vakum)
-              </h4>
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="p-2.5 rounded-xl bg-muted/50 border border-border/50">
-                  <div className="text-[10px] text-muted-foreground font-medium">Tinggi Max</div>
-                  <div className="text-sm font-mono font-extrabold text-foreground">{theoreticalMaxH.toFixed(1)}m</div>
-                </div>
-                <div className="p-2.5 rounded-xl bg-muted/50 border border-border/50">
-                  <div className="text-[10px] text-muted-foreground font-medium">Jarak Terjauh</div>
-                  <div className="text-sm font-mono font-extrabold text-foreground">{theoreticalRange.toFixed(1)}m</div>
-                </div>
-                <div className="p-2.5 rounded-xl bg-muted/50 border border-border/50">
-                  <div className="text-[10px] text-muted-foreground font-medium">Total Waktu</div>
-                  <div className="text-sm font-mono font-extrabold text-foreground">{theoreticalFlightTime.toFixed(1)}s</div>
-                </div>
-              </div>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="mass" className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                <Scale className="size-4 text-muted-foreground" aria-hidden="true" />
+                Massa proyektil
+              </label>
+              <input
+                id="mass"
+                type="range"
+                min={1}
+                max={20}
+                step={1}
+                value={p.mass}
+                onChange={(e) => change({ mass: Number(e.target.value) })}
+                aria-label="Massa proyektil"
+                aria-valuetext={`${p.mass} kilogram`}
+                className="w-full accent-accent"
+              />
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">{p.mass} kg</span>
+            </div>
+
+            <div className="flex items-center justify-between gap-4 rounded-2xl border bg-card p-4">
+              <span className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                <Wind className="size-4 text-muted-foreground" aria-hidden="true" />
+                Hambatan Udara
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={p.drag}
+                aria-label="Hambatan Udara"
+                onClick={() => change({ drag: !p.drag })}
+                className="-my-2 flex size-11 items-center rounded-lg"
+              >
+                <span
+                  className={cn(
+                    "flex h-6 w-11 items-center rounded-full border px-0.5 transition-colors",
+                    p.drag ? "border-primary bg-primary" : "border-border bg-muted",
+                  )}
+                >
+                  <span className={cn("size-[18px] rounded-full bg-background transition-transform", p.drag && "translate-x-5")} />
+                </span>
+              </button>
             </div>
           </div>
         </div>

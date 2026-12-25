@@ -14,7 +14,7 @@ export function ResearchInterests() {
           <div>
             <FadeIn delay={0.1}>
               <h2 className="h-display text-3xl sm:text-4xl text-foreground">
-                Research <span className="text-accent-text">Interests</span>
+                Research Interests
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
@@ -46,12 +46,9 @@ export function ResearchInterests() {
                 className={`h-full p-6 sm:p-7 rounded-2xl border bg-gradient-to-br ${item.color} ${item.borderColor} flex flex-col justify-between shadow-sm`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="mb-4 flex items-center">
                     <span className="inline-flex items-center justify-center text-accent-text">
                       <Icon size={28} aria-hidden="true" />
-                    </span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-background/80 border text-foreground/80">
-                      {item.category}
                     </span>
                   </div>
 

@@ -8,12 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { QuickCVModal } from "@/components/ui/QuickCVModal";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [cvOpen, setCvOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
@@ -27,12 +25,15 @@ export function Navbar() {
     lastY.current = y;
   });
 
+  // Hash ikut berubah saat tautan seksi ditekan di rute yang sama (mis. / → /#about);
+  // tanpa itu drawer tetap terbuka menutupi seksi tujuan.
   useEffect(() => {
     setIsOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   const isActive = (href: string) =>
-    href === "/" ? location.pathname === "/" : location.pathname.startsWith(href);
+    href.startsWith("/#") ? false : location.pathname.startsWith(href);
+  const shortcutLabel = /Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘K" : "Ctrl K";
 
   return (
     <>
@@ -41,7 +42,7 @@ export function Navbar() {
         animate={{ y: hidden ? -100 : 0 }}
         transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+          "no-print fixed top-0 left-0 right-0 z-50 transition-all duration-500 focus-within:!transform-none",
           scrolled
             ? "glass border-b py-3 shadow-sm"
             : "bg-transparent border-b border-transparent py-5"
@@ -59,7 +60,7 @@ export function Navbar() {
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-1">
-            {navigation.slice(0, 7).map((item) => (
+            {navigation.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
@@ -87,14 +88,15 @@ export function Navbar() {
             <ThemeToggle />
 
             <Button
+              asChild
               variant="outline"
               size="sm"
-              onClick={() => setCvOpen(true)}
               className="rounded-xl bg-card/70 hover:bg-muted hover:text-foreground shadow-sm"
-              title="Lihat Ringkasan CV Akademik"
             >
-              <FileText className="text-primary" />
-              Quick CV
+              <Link to="/cv">
+                <FileText />
+                CV
+              </Link>
             </Button>
 
             <Button
@@ -102,13 +104,13 @@ export function Navbar() {
               size="sm"
               onClick={() => setPaletteOpen(true)}
               className="rounded-xl bg-card/70 hover:bg-muted hover:text-foreground font-medium text-muted-foreground shadow-sm"
-              title="Cari (Ctrl + K)"
+              title={`Cari (${shortcutLabel})`}
               aria-label="Cari riset atau proyek"
             >
-              <Search className="text-primary" />
-              <span>Cari...</span>
+              <Search />
+              <span>Cari</span>
               <kbd className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-muted text-muted-foreground border border-border/80">
-                ⌘K
+                {shortcutLabel}
               </kbd>
             </Button>
 
@@ -117,7 +119,7 @@ export function Navbar() {
               size="sm"
               className="rounded-xl bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-sm"
             >
-              <Link to="/contact">Let's Connect</Link>
+              <Link to="/contact">Hubungi saya</Link>
             </Button>
           </div>
 
@@ -129,7 +131,7 @@ export function Navbar() {
               size="icon"
               onClick={() => setPaletteOpen(true)}
               className="size-11 rounded-lg border bg-card hover:bg-muted"
-              aria-label="Cari (Ctrl + K)"
+              aria-label={`Cari (${shortcutLabel})`}
             >
               <Search />
             </Button>
@@ -170,12 +172,22 @@ export function Navbar() {
                     </m.div>
                   ))}
                 </nav>
-                <div className="mt-auto">
+                <div className="mt-auto flex flex-col gap-2">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="w-full"
+                  >
+                    <Link to="/cv">
+                      <FileText />
+                      CV
+                    </Link>
+                  </Button>
                   <Button
                     asChild
                     className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
                   >
-                    <Link to="/contact">Let's Connect</Link>
+                    <Link to="/contact">Hubungi saya</Link>
                   </Button>
                 </div>
               </SheetContent>
@@ -186,9 +198,6 @@ export function Navbar() {
 
       {/* Global Command Palette */}
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
-
-      {/* Global Quick CV Modal */}
-      <QuickCVModal open={cvOpen} onOpenChange={setCvOpen} />
     </>
   );
 }

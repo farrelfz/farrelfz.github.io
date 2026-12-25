@@ -1,36 +1,17 @@
-import { useEffect } from "react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { projects, secondaryProjects } from "@/data/portfolio";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Github, Globe, Microscope } from "lucide-react";
+import { Github, Globe } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 const ProjectsPage = () => {
-  useEffect(() => {
-    document.title = "Projects & Systems — Muhamad Farrel Dava Fauzan";
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
-        {/* Hero */}
-        <PageHeader
-          className="pt-32 pb-16 bg-hero-light relative overflow-hidden"
-          gridClass="absolute inset-0 bg-grid opacity-30 dark:opacity-15 pointer-events-none"
-          labelClass="label-science"
-          labelIcon={Microscope}
-          labelIconAriaHidden
-          label="Systems & Engineering"
-          titleClass="h-display text-4xl sm:text-5xl lg:text-6xl text-foreground mb-5 leading-tight"
-          title={<>Research Systems & <br />
-            <span className="text-accent-text">Educational Platforms</span></>}
-          leadClass="text-base text-muted-foreground max-w-2xl leading-relaxed"
-          lead="Koleksi sistem komputasional, knowledge graph miskonsepsi fisika, analitik diskursus sains publik, serta platform pembelajaran interaktif berbasis riset."
-        />
+    <>
+      <PageHeader
+        title="Research Systems & Educational Platforms"
+        lead="Koleksi sistem komputasional, knowledge graph miskonsepsi fisika, analitik diskursus sains publik, serta platform pembelajaran interaktif berbasis riset."
+      />
 
         {/* Flagship Projects Section */}
         <section className="section-padding border-t">
@@ -43,7 +24,7 @@ const ProjectsPage = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
               {projects.map((project) => (
-                <ProjectCard key={project.id} project={project} variant="full" />
+                <ProjectCard key={project.id} project={project} />
               ))}
             </div>
 
@@ -103,9 +84,7 @@ const ProjectsPage = () => {
             </div>
           </div>
         </section>
-      </main>
-      <Footer />
-    </div>
+    </>
   );
 };
 

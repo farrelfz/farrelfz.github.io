@@ -1,34 +1,21 @@
-import { useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { useParams, Link, Navigate } from "react-router-dom";
 import { projects } from "@/data/portfolio";
 import { FadeIn } from "@/components/ui/AnimationPrimitives";
-import { ArrowLeft, ArrowRight, Github, Layers, Sparkles, Target } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, ArrowRight, ExternalLink, Github, Layers, Sparkles, Target } from "lucide-react";
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   const project = projects.find((p) => p.id === id);
 
-  useEffect(() => {
-    if (project) {
-      document.title = `${project.title} — Muhamad Farrel Dava Fauzan`;
-    } else {
-      navigate("/projects");
-    }
-  }, [project, navigate]);
-
-  if (!project) return null;
+  if (!project) return <Navigate to="/projects" replace />;
 
   const currentIdx = projects.findIndex((p) => p.id === id);
   const prev = projects[currentIdx - 1];
   const next = projects[currentIdx + 1];
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
+    <>
         {/* Hero */}
         <section className="relative pt-32 pb-16 overflow-hidden bg-hero-light border-b">
           <div className="absolute inset-0 bg-grid opacity-25 pointer-events-none" />
@@ -69,15 +56,19 @@ const ProjectDetail = () => {
 
             <FadeIn delay={0.2}>
               <div className="flex flex-wrap gap-3 mt-6">
+                {project.demoUrl && (
+                  <Button asChild size="sm" className="rounded-xl">
+                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink /> Buka demo langsung
+                    </a>
+                  </Button>
+                )}
                 {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold border text-foreground bg-card hover:bg-muted transition-all shadow-sm"
-                  >
-                    <Github size={14} /> View Verified Repository
-                  </a>
+                  <Button asChild size="sm" variant="outline" className="rounded-xl bg-card hover:bg-muted hover:text-foreground">
+                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                      <Github /> Repositori GitHub
+                    </a>
+                  </Button>
                 )}
               </div>
             </FadeIn>
@@ -90,6 +81,15 @@ const ProjectDetail = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
               {/* Main content */}
               <div className="lg:col-span-2 flex flex-col gap-10">
+                {project.preview && (
+                  <img
+                    src={project.preview}
+                    alt={`Tampilan ${project.title}`}
+                    width={1200}
+                    height={750}
+                    className="w-full rounded-2xl border"
+                  />
+                )}
                 {/* 01 Overview */}
                 <FadeIn>
                   <div>
@@ -233,9 +233,7 @@ const ProjectDetail = () => {
             </div>
           </div>
         </section>
-      </main>
-      <Footer />
-    </div>
+    </>
   );
 };
 

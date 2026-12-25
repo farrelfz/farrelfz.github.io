@@ -12,9 +12,7 @@ export function WritingPreview() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <FadeIn delay={0.1}>
-              <h2 className="h-display text-3xl sm:text-4xl text-foreground leading-tight">
-                Writing &amp; <span className="h-editorial italic text-accent-text">Perspectives</span>
-              </h2>
+              <h2 className="h-display text-3xl sm:text-4xl text-foreground leading-tight">Tulisan</h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-sm sm:text-base text-muted-foreground mt-2 max-w-xl leading-relaxed">
@@ -25,9 +23,9 @@ export function WritingPreview() {
           <FadeIn delay={0.2} direction="left">
             <Link
               to="/writing"
-              className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-accent-text hover:underline whitespace-nowrap"
+              className="group inline-flex items-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wider text-accent-text hover:underline"
             >
-              View All Articles
+              Semua tulisan
               <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
             </Link>
           </FadeIn>

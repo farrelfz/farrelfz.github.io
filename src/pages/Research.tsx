@@ -1,37 +1,17 @@
-import { useEffect } from "react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { researchInterests, technicalSkills } from "@/data/portfolio";
 import { FadeIn } from "@/components/ui/AnimationPrimitives";
 import { getIcon } from "@/lib/icons";
-import { ParticleCanvas } from "@/components/ui/ParticleCanvas";
 import { Atom, Cpu, GitBranch, Layers } from "lucide-react";
 import { ResearchKnowledgeGraph } from "@/components/sections/ResearchKnowledgeGraph";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 const ResearchPage = () => {
-  useEffect(() => {
-    document.title = "Research — Muhamad Farrel Dava Fauzan | Physics Education Researcher";
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
-        {/* Hero */}
-        <PageHeader
-          className="relative pt-32 pb-20 overflow-hidden bg-hero-light"
-          gridClass="absolute inset-0 bg-grid opacity-35 dark:opacity-20 pointer-events-none"
-          background={<div className="absolute inset-0 opacity-40"><ParticleCanvas particleCount={40} interactive={false} /></div>}
-          labelClass="label-research"
-          labelIcon={Atom}
-          label="Scientific Framework & Investigations"
-          titleClass="h-display text-4xl sm:text-5xl lg:text-6xl text-foreground mb-6 max-w-4xl leading-tight"
-          title={<>Computational Research for <br />
-            <span className="text-accent-text">Physics Education</span></>}
-          leadClass="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl"
-          lead="Membangun pendekatan terukur yang menggabungkan teori perubahan konseptual fisika dengan pemrosesan bahasa alami (NLP), rekayasa knowledge graph, dan sistem AI untuk mempercepat sintesis bukti riset pendidikan."
-        />
+    <>
+      <PageHeader
+        title="Computational Research for Physics Education"
+        lead="Membangun pendekatan terukur yang menggabungkan teori perubahan konseptual fisika dengan pemrosesan bahasa alami (NLP), rekayasa knowledge graph, dan sistem AI untuk mempercepat sintesis bukti riset pendidikan."
+      />
 
         {/* Section 7: Three Core Research Pillars */}
         <section className="section-padding border-t bg-card/40">
@@ -110,7 +90,7 @@ const ResearchPage = () => {
                     </div>
                     <div className="font-extrabold text-foreground text-base">AI & NLP Methods</div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Menyediakan kapabilitas analisis data skala besar: IMRAD parsing, transformer IndoBERT, embedding semantik, dan graph modeling.
+                      Menyediakan kapabilitas analisis data skala besar: transformer IndoBERT, embedding semantik, dan graph modeling.
                     </p>
                   </div>
 
@@ -131,7 +111,7 @@ const ResearchPage = () => {
                   </div>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     <li><strong className="text-foreground">Conceptra:</strong> Knowledge Graph Miskonsepsi Fisika (17.755 artikel + OpenAlex audit)</li>
-                    <li><strong className="text-foreground">PHYSION / PERC Engine:</strong> AI-assisted research intelligence & IMRAD claim parsing</li>
+                    <li><strong className="text-foreground">PHYSION / PERC Engine:</strong> Asisten riset RAG dari korpus OpenAlex dengan DOI sumber</li>
                     <li><strong className="text-foreground">Kok Bisa? Analytics:</strong> Analisis wacana publik sains (202.429 komentar + IndoBERT)</li>
                     <li><strong className="text-foreground">FisikaSeru 3.0:</strong> Ekosistem belajar fisika interaktif berbasis perubahan konseptual</li>
                     <li><strong className="text-foreground">Risenologi JAMS:</strong> Otomasi komunikasi editorial jurnal berbasis human-in-control</li>
@@ -177,9 +157,7 @@ const ResearchPage = () => {
             </div>
           </div>
         </section>
-      </main>
-      <Footer />
-    </div>
+    </>
   );
 };
 

@@ -13,11 +13,11 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
 
   return (
     <Button
-      onClick={toggleTheme}
+      onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
       variant="ghost"
       size="icon"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Mode Terang (Clean Academic)" : "Mode Gelap (Scientific Terminal)"}
+      aria-label={isDark ? "Mode terang" : "Mode gelap"}
+      title={isDark ? "Mode terang" : "Mode gelap"}
       className={cn("size-11 rounded-xl border bg-card/80 hover:bg-muted text-foreground shadow-sm", className)}
     >
       <m.div

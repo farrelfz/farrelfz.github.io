@@ -29,7 +29,7 @@ export function Teaching() {
             <FadeIn delay={0.3}>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 These frameworks inform every project I develop: from how Conceptra structures
-                misconception remediation to how PHYSION and FisikaSeru scaffold interactive simulations.
+                misconception remediation to how FisikaSeru scaffolds interactive simulations.
               </p>
             </FadeIn>
           </div>

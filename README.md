@@ -13,7 +13,7 @@ di-push ke repo ini. Sekarang keduanya digabung agar tidak ada duplikasi reposit
 - Vite 6 + React 18 + TypeScript
 - Tailwind CSS v4 (CSS-first) + shadcn/ui (base: Radix)
 - framer-motion, react-router v7
-- Font: Inter, Playfair Display, JetBrains Mono, Space Grotesk
+- Font: Inter, Playfair Display, JetBrains Mono
 
 ## Struktur
 
@@ -21,11 +21,11 @@ di-push ke repo ini. Sekarang keduanya digabung agar tidak ada duplikasi reposit
 .
 ├── index.html                  # entry Vite
 ├── src/
-│   ├── components/             # layout, sections, ui
-│   ├── pages/                  # route halaman
-│   ├── data/                   # konten (proyek, publikasi, tulisan)
-│   └── assets/
-├── public/                     # aset statis + redirect URL lama
+│   ├── components/             # layout (termasuk Layout.tsx), sections, ui
+│   ├── pages/                  # route halaman (termasuk /cv)
+│   ├── data/                   # konten (portfolio.ts) & metadata rute (seo.ts)
+│   └── lib/                    # mesin fisika (physics.ts + tes), papan simulasi (stage.ts)
+├── public/                     # aset statis, robots.txt & redirect URL lama
 ├── .github/workflows/deploy.yml# build & deploy ke GitHub Pages
 ├── PRODUCT.md                  # ringkasan produk & stack
 ├── DESIGN.md                   # token desain
@@ -36,17 +36,23 @@ di-push ke repo ini. Sekarang keduanya digabung agar tidak ada duplikasi reposit
 
 ```bash
 npm install
-npm run dev      # http://localhost:8080
-npm run build    # output ke dist/
-npm run preview  # cek hasil build
-npm run lint
+npm run dev        # http://localhost:8080
+npm run typecheck  # cek tipe TypeScript (tsconfig.app.json)
+npm run lint       # ESLint
+npm test           # node --test src/lib/*.test.ts
+npm run build      # output ke dist/ (HTML statis per rute, 404.html, sitemap.xml)
+npm run check      # typecheck + lint + test + build
+npm run preview    # cek hasil build
 ```
 
 ## Deployment
 
-Push ke `main` → workflow `.github/workflows/deploy.yml` menjalankan `npm ci`, `npm run build`,
-menyalin `dist/index.html` menjadi `dist/404.html` (fallback SPA untuk deep link), lalu
-menerbitkan `dist/` lewat GitHub Actions Pages (`build_type: workflow`).
+Push ke `main` → workflow `.github/workflows/deploy.yml` (Node 24) menjalankan `npm ci`,
+`npm run typecheck`, `npm run lint`, `npm test`, dan `npm run build` — plugin Vite
+`static-routes` menghasilkan HTML statis (meta + canonical) untuk tiap rute dari
+`src/data/seo.ts`, `dist/404.html`, dan `dist/sitemap.xml` — lalu menerbitkan `dist/`
+lewat GitHub Actions Pages (`build_type: workflow`). Pull request ke `main` hanya
+menjalankan tahap pemeriksaan dan build tanpa deploy.
 
 Tidak ada branch hasil build dan tidak ada deploy key: artefak hanya hidup sebagai deployment Pages.
 

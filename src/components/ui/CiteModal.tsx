@@ -1,20 +1,10 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { formatCitation, type CitationItem } from "@/lib/cite";
 import { cn } from "@/lib/utils";
-import { Copy, Check, Quote } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { toast } from "sonner";
-
-export interface CitationItem {
-  id: string;
-  title: string;
-  authors: string[];
-  year: number | string;
-  type: string;
-  publisher?: string;
-  url?: string;
-  doi?: string;
-}
 
 interface CiteModalProps {
   open: boolean;
@@ -28,39 +18,23 @@ export function CiteModal({ open, onOpenChange, citation }: CiteModalProps) {
 
   if (!citation) return null;
 
-  const authorsApa = citation.authors.join(", ");
-  const authorsIeee = citation.authors.join(", ");
-  const key = `${citation.authors[0]?.split(" ").pop()?.toLowerCase() || "fauzan"}${citation.year}`;
+  const currentText = formatCitation(citation)[activeTab];
 
-  const formatApa = `${authorsApa} (${citation.year}). ${citation.title}. ${citation.publisher || "Universitas Negeri Jakarta"}. ${citation.url || "https://github.com/farrelfz"}`;
-
-  const formatIeee = `${authorsIeee}, "${citation.title}," ${citation.publisher || "UNJ Research Archive"}, ${citation.year}. [Online]. Available: ${citation.url || "https://github.com/farrelfz"}`;
-
-  const formatBibtex = `@misc{${key},
-  author       = {${citation.authors.join(" and ")}},
-  title        = {${citation.title}},
-  year         = {${citation.year}},
-  howpublished = {\\\\url{${citation.url || "https://github.com/farrelfz"}}},
-  note         = {${citation.publisher || "Physics Education Research & Technology"}}
-}`;
-
-  const currentText =
-    activeTab === "apa" ? formatApa : activeTab === "ieee" ? formatIeee : formatBibtex;
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(currentText);
-    setCopied(true);
-    toast.success("Format sitasi berhasil disalin ke clipboard!");
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(currentText);
+      setCopied(true);
+      toast.success("Format sitasi berhasil disalin ke clipboard!");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Gagal menyalin sitasi ke clipboard.");
+    }
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl p-6">
         <DialogHeader className="border-b pb-3 text-left">
-          <div className="flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-wider mb-1">
-            <Quote size={14} /> Academic Citation Generator
-          </div>
           <DialogTitle className="text-lg font-bold text-foreground leading-snug">
             {citation.title}
           </DialogTitle>
@@ -76,6 +50,7 @@ export function CiteModal({ open, onOpenChange, citation }: CiteModalProps) {
               key={tab}
               variant="ghost"
               size="sm"
+              aria-pressed={activeTab === tab}
               onClick={() => setActiveTab(tab)}
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold uppercase",

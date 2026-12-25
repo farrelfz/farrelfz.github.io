@@ -15,8 +15,10 @@ const footerNav = [
     links: [
       { label: "Research", href: "/research" },
       { label: "Projects", href: "/projects" },
+      { label: "Lab", href: "/laboratory" },
       { label: "Writing", href: "/writing" },
       { label: "Selected Works", href: "/publications" },
+      { label: "Teaching", href: "/teaching" },
     ],
   },
   {
@@ -24,6 +26,8 @@ const footerNav = [
     links: [
       { label: "About", href: "/#about" },
       { label: "Experience", href: "/experience" },
+      { label: "Timeline", href: "/timeline" },
+      { label: "CV", href: "/cv" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -33,7 +37,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t bg-card overflow-hidden">
+    <footer className="no-print relative border-t bg-card overflow-hidden">
       <div className="absolute inset-0 bg-grid opacity-30 pointer-events-none" />
 
       <div className="container-max relative z-10 py-16">
@@ -61,14 +65,14 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex items-center justify-center size-9 rounded-xl border text-muted-foreground hover:text-foreground hover:border-foreground/30 hover:bg-muted transition-all duration-200"
+                  className="flex items-center justify-center size-11 rounded-xl border text-muted-foreground hover:text-foreground hover:border-foreground/30 hover:bg-muted transition-all duration-200"
                 >
                   <Icon size={14} />
                 </a>
               ))}
               <a
                 href={`mailto:${profile.email}`}
-                className="flex items-center justify-center size-9 rounded-xl border text-muted-foreground hover:text-foreground hover:border-foreground/30 hover:bg-muted transition-all duration-200"
+                className="flex items-center justify-center size-11 rounded-xl border text-muted-foreground hover:text-foreground hover:border-foreground/30 hover:bg-muted transition-all duration-200"
                 aria-label="Email"
               >
                 <Mail size={14} />
@@ -104,7 +108,15 @@ export function Footer() {
         {/* Bottom */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
-            © {year} Muhamad Farrel Dava Fauzan. Built with evidence-based research integrity.
+            © {year} Muhamad Farrel Dava Fauzan.{" "}
+            <a
+              href="https://github.com/farrelfz/farrelfz.github.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-foreground transition-colors"
+            >
+              Kode sumber situs ini
+            </a>
           </p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">

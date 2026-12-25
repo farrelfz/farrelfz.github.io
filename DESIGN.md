@@ -23,12 +23,12 @@ colors:
   dark-accent-text: "hsl(180 70% 62%)"
 typography:
   display:
-    fontFamily: "Inter, Space Grotesk, system-ui, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontWeight: 900
     letterSpacing: "-0.035em"
     lineHeight: 1.04
   body:
-    fontFamily: "Inter, Space Grotesk, system-ui, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontWeight: 400
     lineHeight: 1.6
   editorial:
@@ -103,8 +103,10 @@ Dark mode re-points the same variables (`.dark` class on `<html>`, toggled by
 
 Deliberate raw-palette exceptions (do not "fix"): project **status** colours
 (`ProjectCard.tsx` `STATUS_STYLES`, they encode lifecycle stage), **timeline
-category** gradients, **canvas simulation** colours (a `<canvas>` `ctx.*` string
-cannot read a CSS variable), and **social brand** hover colours.
+category** gradients, **canvas simulation** colours — including the fixed navy
+simulation board palette in `src/lib/stage.ts` (`#111a4a` background, `#2dd4cf`
+truth, `#ffb86b` warm, shared across light and dark themes; a `<canvas>` `ctx.*`
+string cannot read a CSS variable) — and **social brand** hover colours.
 
 ## Typography
 
@@ -120,7 +122,10 @@ A single centred column: `.container-max` (max-w-7xl), `.container-narrow`
 (max-w-4xl) for reading, `.container-prose` (max-w-2xl) for long-form. Vertical
 rhythm comes from `.section-padding` (5 / 7 / 9 rem at base / md / lg). Spacing is
 `flex` + `gap-*` — `space-x/y` is banned. The hero is a two-column grid on `lg`
-(identity left, artefact right) collapsing to one column below.
+(identity left, interactive POE `PredictStage` navy board right) collapsing to one
+column below. All routes render inside the shared `Layout` shell (`Navbar`,
+`FloatingSocials`, `<main>`, `Footer`), and `/cv` is styled for A4 print output
+with `no-print` chrome hidden.
 
 ## Elevation & Depth
 
@@ -139,10 +144,10 @@ status dots only — never for large containers.
 
 Built on shadcn/ui (base: radix). Installed: `avatar`, `badge`, `button`, `card`,
 `command`, `dialog`, `input`, `label`, `separator`, `sheet`, `sonner`, `textarea`,
-`tooltip`. Shared application components: `ProjectCard` (variant `featured` |
-`full`), `ArticleCard`, `HeroArtifact` (live trajectory plot), `AnimationPrimitives`,
-`CommandPalette`, `QuickCVModal`, `CiteModal`, `PhysicsPlayground`,
-`ResearchKnowledgeGraph`.
+`tooltip`. Shared application components: `Layout`, `PageHeader`, `ProjectCard`,
+`ArticleCard`, `PredictStage` (POE hero canvas on fixed navy stage),
+`AnimationPrimitives`, `CommandPalette`, `CiteModal`, `PhysicsPlayground`,
+`ChaosLab`, `ResearchKnowledgeGraph`, `SiteProof`.
 
 ## Do's and Don'ts
 

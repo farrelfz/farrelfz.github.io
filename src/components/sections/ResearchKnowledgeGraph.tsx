@@ -2,6 +2,7 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { FadeIn } from "@/components/ui/AnimationPrimitives";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Sparkles, ExternalLink, RefreshCw } from "lucide-react";
 
 interface Node {
@@ -49,7 +50,6 @@ const INITIAL_NODES: Node[] = [
     vx: 0,
     vy: 0,
     description: "Fondasi domain pedagogi: diagnosis miskonsepsi fisika, conceptual change theory, dan scaffolding inkuiri terbimbing.",
-    metric: "8 Domain Fisika",
   },
   {
     id: "edtech",
@@ -61,8 +61,7 @@ const INITIAL_NODES: Node[] = [
     y: -80,
     vx: 0,
     vy: 0,
-    description: "Lingkungan belajar interaktif: Canvas 2D engine, integrasi numerik 60 FPS, arsitektur PWA offline-first.",
-    metric: "5 Platform Flagship",
+    description: "Lingkungan belajar interaktif: simulasi di browser, arena evaluasi, dan alur Predict-Observe-Explain.",
   },
   {
     id: "ai",
@@ -87,13 +86,13 @@ const INITIAL_NODES: Node[] = [
     y: -140,
     vx: 0,
     vy: 0,
-    description: "Observatory sintesis miskonsepsi fisika pertama di Indonesia mengindeks 17.755 paper riset.",
-    metric: "Literature-Mining Pipeline",
+    description: "Observatorium miskonsepsi fisika Indonesia yang memetakan 17.755 artikel riset.",
+    metric: "1.002 varian miskonsepsi",
     link: "https://github.com/farrelfz/conceptra",
   },
   {
     id: "physion",
-    label: "PHYSION Virtual Lab",
+    label: "PHYSION",
     category: "Platform",
     color: "#2563eb",
     radius: 17,
@@ -101,9 +100,9 @@ const INITIAL_NODES: Node[] = [
     y: -140,
     vx: 0,
     vy: 0,
-    description: "Laboratorium fisika virtual dengan Web Workers dan mesin integrasi numerik ODE (Euler-Cromer).",
-    metric: "60 FPS Render Engine",
-    link: "https://github.com/farrelfz/physion",
+    description: "Asisten riset RAG: menjawab pertanyaan pendidikan fisika dari korpus OpenAlex dan menunjuk DOI sumber.",
+    metric: "23.957 artikel",
+    link: "https://github.com/farrelfz/Physion",
   },
   {
     id: "indobert",
@@ -111,13 +110,13 @@ const INITIAL_NODES: Node[] = [
     category: "Method",
     color: "#7c3aed",
     radius: 17,
-    x: 120,
-    y: 220,
+    x: 170,
+    y: 130,
     vx: 0,
     vy: 0,
     description: "Studi komputasional terhadap komentar sains YouTube: pipeline analisis diskursus ilmiah berbasis NLP untuk mengungkap pola rasa ingin tahu, miskonsepsi, dan penalaran informal publik.",
-    metric: "NLP Discourse Pipeline",
-    link: "https://github.com/farrelfz/kokbisa-analytics",
+    metric: "202.429 komentar",
+    link: "https://github.com/farrelfz/kok-bisa-physics-discourse-analytics",
   },
   {
     id: "scaffolding",
@@ -129,8 +128,8 @@ const INITIAL_NODES: Node[] = [
     y: 40,
     vx: 0,
     vy: 0,
-    description: "Pelatihan riset siswa SMAN 78 Jakarta hingga finalis nasional Olimpiade Penelitian Siswa Indonesia (OPSI).",
-    metric: "Finalis Nasional OPSI 2023",
+    description: "Pelatihan riset siswa di empat sekolah Jakarta, selaras standar Olimpiade Penelitian Siswa Indonesia (OPSI).",
+    metric: "4 sekolah",
   },
   {
     id: "jams",
@@ -146,6 +145,20 @@ const INITIAL_NODES: Node[] = [
     metric: "Workflow Automation",
     link: "https://github.com/farrelfz/Risenologi-JAMS",
   },
+  {
+    id: "arena",
+    label: "ArenaFisikaSeru",
+    category: "Platform",
+    color: "#0891b2",
+    radius: 16,
+    x: 60,
+    y: -190,
+    vx: 0,
+    vy: 0,
+    description: "Arena evaluasi kompetitif untuk siswa SMAN 78 Jakarta.",
+    metric: "Kelas X sampai XII",
+    link: "https://github.com/farrelfz/ArenaFisikaseru",
+  },
 ];
 
 const EDGES: Edge[] = [
@@ -154,12 +167,18 @@ const EDGES: Edge[] = [
   { source: "center", target: "ai" },
   { source: "per", target: "conceptra" },
   { source: "per", target: "scaffolding" },
-  { source: "edtech", target: "physion" },
+  { source: "ai", target: "physion" },
   { source: "edtech", target: "jams" },
   { source: "ai", target: "conceptra" },
   { source: "ai", target: "indobert" },
   { source: "conceptra", target: "physion" },
+  { source: "edtech", target: "arena" },
 ];
+
+const getScale = (width: number, height: number) => {
+  const k = Math.min(1, width / 640, height / 520);
+  return { k, rk: Math.max(0.7, k) };
+};
 
 export function ResearchKnowledgeGraph() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -171,22 +190,27 @@ export function ResearchKnowledgeGraph() {
   const [hoveredNode, setHoveredNode] = useState<Node | null>(null);
   const draggedNodeRef = useRef<Node | null>(null);
   const animFrameRef = useRef<number | null>(null);
+  const drawRef = useRef<() => void>(() => {});
 
   // Initialize canvas coordinates around center
   const initPositions = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const dpr = window.devicePixelRatio || 1;
-    const cx = canvas.width / (2 * dpr);
-    const cy = canvas.height / (2 * dpr);
+    const width = canvas.width / dpr;
+    const height = canvas.height / dpr;
+    const cx = width / 2;
+    const cy = height / 2;
+    const { k } = getScale(width, height);
 
     nodesRef.current = INITIAL_NODES.map((n) => ({
       ...n,
-      x: cx + n.x,
-      y: cy + n.y,
+      x: cx + n.x * k,
+      y: cy + n.y * k,
       vx: (Math.random() - 0.5) * 0.4,
       vy: (Math.random() - 0.5) * 0.4,
     }));
+    drawRef.current();
   }, []);
 
   // Render network loop. Depends only on selection/hover (which change rarely),
@@ -205,6 +229,8 @@ export function ResearchKnowledgeGraph() {
       const height = canvas.height / dpr;
 
       ctx.clearRect(0, 0, width, height);
+      const fg = getComputedStyle(canvas).color;
+      const { rk } = getScale(width, height);
       const nodes = nodesRef.current;
 
       // 1. Draw Edges
@@ -241,22 +267,23 @@ export function ResearchKnowledgeGraph() {
       nodes.forEach((node) => {
         const isSelected = selectedNode && selectedNode.id === node.id;
         const isHovered = hoveredNode && hoveredNode.id === node.id;
+        const r = node.radius * rk;
 
         // Outer Aura
         if (isSelected || isHovered) {
-          const grad = ctx.createRadialGradient(node.x, node.y, node.radius, node.x, node.y, node.radius + 14);
+          const grad = ctx.createRadialGradient(node.x, node.y, r, node.x, node.y, r + 14);
           grad.addColorStop(0, `${node.color}66`);
           grad.addColorStop(1, `${node.color}00`);
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(node.x, node.y, node.radius + 14, 0, Math.PI * 2);
+          ctx.arc(node.x, node.y, r + 14, 0, Math.PI * 2);
           ctx.fill();
         }
 
         // Node Body
         ctx.fillStyle = node.color;
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+        ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
         ctx.fill();
 
         // Inner highlight
@@ -265,23 +292,33 @@ export function ResearchKnowledgeGraph() {
         ctx.stroke();
 
         // Node Label
-        ctx.fillStyle = "hsl(var(--foreground))";
+        ctx.fillStyle = fg;
         ctx.font = isSelected || isHovered ? "bold 11px Inter, sans-serif" : "500 10px Inter, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(node.label, node.x, node.y + node.radius + 14);
+        ctx.fillText(node.label, node.x, node.y + r + 14);
       });
     };
+
+    drawRef.current = draw;
+
+    // Ganti tema mengubah warna label; di mode reduced motion tidak ada loop rAF,
+    // jadi gambar sekali saat kelas `.dark` pada <html> berubah.
+    const themeObserver = new MutationObserver(() => drawRef.current());
+    themeObserver.observe(document.documentElement, { attributeFilter: ["class"] });
 
     // One physics tick: spring relaxation toward each node's home anchor.
     const step = () => {
       const dpr = window.devicePixelRatio || 1;
-      const cx = canvas.width / dpr / 2;
-      const cy = canvas.height / dpr / 2;
+      const width = canvas.width / dpr;
+      const height = canvas.height / dpr;
+      const cx = width / 2;
+      const cy = height / 2;
+      const { k } = getScale(width, height);
       nodesRef.current = nodesRef.current.map((node) => {
         if (draggedNodeRef.current && draggedNodeRef.current.id === node.id) return node;
         const original = INITIAL_NODES.find((on) => on.id === node.id);
-        const homeX = cx + (original ? original.x : 0);
-        const homeY = cy + (original ? original.y : 0);
+        const homeX = cx + (original ? original.x * k : 0);
+        const homeY = cy + (original ? original.y * k : 0);
         const kSpring = 0.015;
         const fx = (homeX - node.x) * kSpring;
         const fy = (homeY - node.y) * kSpring;
@@ -301,7 +338,7 @@ export function ResearchKnowledgeGraph() {
     // Respect reduced motion: draw one static frame, no rAF loop.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       draw();
-      return;
+      return () => themeObserver.disconnect();
     }
 
     // Only animate while the graph is on screen.
@@ -323,6 +360,7 @@ export function ResearchKnowledgeGraph() {
 
     return () => {
       io.disconnect();
+      themeObserver.disconnect();
       stop();
     };
   }, [selectedNode, hoveredNode]);
@@ -347,8 +385,8 @@ export function ResearchKnowledgeGraph() {
     return () => window.removeEventListener("resize", handleResize);
   }, [initPositions]);
 
-  // Mouse / Touch Drag Interactions
-  const getCanvasCoords = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  // Pointer (mouse & touch) drag interactions
+  const getCanvasCoords = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
@@ -358,16 +396,25 @@ export function ResearchKnowledgeGraph() {
     };
   };
 
-  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const findNodeAt = (x: number, y: number) => {
+    const canvas = canvasRef.current;
+    const width = canvas ? canvas.getBoundingClientRect().width : 640;
+    const height = canvas ? canvas.getBoundingClientRect().height : 480;
+    const { rk } = getScale(width, height);
+    return nodesRef.current.find((n) => Math.hypot(n.x - x, n.y - y) <= n.radius * rk + 14);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const { x, y } = getCanvasCoords(e);
-    const clicked = nodesRef.current.find((n) => Math.hypot(n.x - x, n.y - y) <= n.radius + 6);
+    const clicked = findNodeAt(x, y);
     if (clicked) {
+      e.currentTarget.setPointerCapture(e.pointerId);
       draggedNodeRef.current = clicked;
       setSelectedNode(clicked);
     }
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const { x, y } = getCanvasCoords(e);
     if (draggedNodeRef.current) {
       const draggedId = draggedNodeRef.current.id;
@@ -376,13 +423,18 @@ export function ResearchKnowledgeGraph() {
       );
       nodesRef.current = updated;
       draggedNodeRef.current = updated.find((n) => n.id === draggedId) || null;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        drawRef.current();
+      }
     } else {
-      const hovered = nodesRef.current.find((n) => Math.hypot(n.x - x, n.y - y) <= n.radius + 6);
-      setHoveredNode(hovered || null);
+      setHoveredNode(findNodeAt(x, y) || null);
     }
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
     draggedNodeRef.current = null;
   };
 
@@ -402,40 +454,62 @@ export function ResearchKnowledgeGraph() {
               </p>
             </FadeIn>
           </div>
-
-          <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-            <span className="size-2 rounded-full bg-cyan-500 animate-ping" />
-            <span>Interactive Force Network</span>
-          </div>
         </div>
 
         {/* Canvas & Node Detail Inspector */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Visual Graph Viewport */}
-          <div className="lg:col-span-8 relative rounded-2xl overflow-hidden border bg-card/60 h-[420px] sm:h-[480px]">
-            <canvas
-              ref={canvasRef}
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
-              className="w-full h-full block cursor-grab active:cursor-grabbing"
-            />
+          <div className="lg:col-span-8 flex flex-col gap-3">
+            <div className="relative rounded-2xl overflow-hidden border bg-card/60 h-[420px] sm:h-[480px]">
+              <canvas
+                ref={canvasRef}
+                role="img"
+                aria-label="Peta hubungan riset dan proyek. Pakai tombol simpul di bawah untuk membaca detailnya."
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+                className="w-full h-full block cursor-grab active:cursor-grabbing text-foreground touch-none"
+              />
 
-            {/* Instruction Overlay */}
-            <div className="absolute bottom-4 left-4 pointer-events-none text-[11px] text-muted-foreground font-mono bg-card/80 backdrop-blur-md px-3 py-1.5 rounded-xl border">
-              Tip: Klik simpul untuk melihat detail atau geser untuk reorganisasi posisi.
+              {/* Instruction Overlay */}
+              <div className="absolute bottom-4 left-4 pointer-events-none text-[11px] text-muted-foreground font-mono bg-card/80 backdrop-blur-md px-3 py-1.5 rounded-xl border">
+                Tip: Klik simpul untuk melihat detail atau geser untuk reorganisasi posisi.
+              </div>
+
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={initPositions}
+                className="absolute top-4 right-4 rounded-xl border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
+                title="Reset Posisi Simpul"
+              >
+                <RefreshCw />
+              </Button>
             </div>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={initPositions}
-              className="absolute top-4 right-4 rounded-xl border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
-              title="Reset Posisi Simpul"
-            >
-              <RefreshCw />
-            </Button>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Pilih simpul riset">
+              {INITIAL_NODES.map((node) => {
+                const isActive = selectedNode.id === node.id;
+                return (
+                  <Button
+                    key={node.id}
+                    variant="outline"
+                    size="sm"
+                    aria-pressed={isActive}
+                    onClick={() => setSelectedNode(node)}
+                    className={cn(
+                      "h-11 rounded-lg",
+                      isActive
+                        ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+                        : "hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    {node.label}
+                  </Button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Node Inspector Panel */}
